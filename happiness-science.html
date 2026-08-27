@@ -1,0 +1,1915 @@
+<title>Science of Happiness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,480;0,9..144,600;1,9..144,420;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root{
+    --bg:#0A0D13;
+    --bg-alt:#0D1119;
+    --surface:#131826;
+    --surface-2:#1A2131;
+    --surface-3:#212942;
+    --border:#252D40;
+    --border-soft:#1B2231;
+    --text:#EAEDF4;
+    --text-muted:#98A2B8;
+    --text-faint:#5B6479;
+    --accent:#F0B65C;
+    --accent-rgb:240,182,92;
+    --accent-strong:#F8CB82;
+    --accent2:#6FE0D2;
+    --accent2-rgb:111,224,210;
+    --rose:#E68C8C;
+    --rose-rgb:230,140,140;
+    --font-display:'Fraunces', ui-serif, Georgia, serif;
+    --font-body:'IBM Plex Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius:16px;
+    --header-h:68px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  img,svg,canvas{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  ::selection{ background:rgba(var(--accent-rgb),0.35); color:#fff; }
+
+  h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; margin:0; text-wrap:balance; }
+  p{ margin:0; }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    height:var(--header-h);
+    display:flex; align-items:center;
+    background:rgba(10,13,19,0.82);
+    backdrop-filter:blur(10px) saturate(140%);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);
+    border-bottom:1px solid var(--border-soft);
+  }
+  header.site .wrap{ display:flex; align-items:center; justify-content:space-between; gap:20px; width:100%; }
+  .logo{ display:flex; align-items:baseline; gap:8px; font-family:var(--font-display); font-size:19px; font-weight:600; letter-spacing:0.01em; white-space:nowrap; }
+  .logo .dot{ color:var(--accent); }
+  .nav-links{ display:flex; gap:22px; list-style:none; margin:0; padding:0; font-size:13.5px; }
+  .nav-links a{
+    text-decoration:none; color:var(--text-muted); font-weight:500;
+    position:relative; padding:4px 0; transition:color .15s ease; white-space:nowrap;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px;
+    background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .2s ease;
+  }
+  .nav-links a:hover::after{ transform:scaleX(1); }
+  @media (max-width: 900px){ .nav-links{ display:none; } }
+
+  .lang-toggle{ display:flex; border:1px solid var(--border); border-radius:999px; padding:3px; gap:2px; background:var(--surface); flex-shrink:0; }
+  .lang-toggle button{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.03em; font-weight:600;
+    border:none; background:transparent; color:var(--text-faint);
+    padding:6px 12px; border-radius:999px; cursor:pointer; transition:background .15s ease, color .15s ease;
+  }
+  .lang-toggle button[aria-pressed="true"]{ background:var(--accent); color:#1A1305; }
+  .lang-toggle button:not([aria-pressed="true"]):hover{ color:var(--text); }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; padding:88px 0 76px; overflow:hidden; scroll-margin-top:var(--header-h); }
+  .hero canvas{ position:absolute; inset:0; width:100%; height:100%; opacity:0.55; }
+  .hero .glow{
+    position:absolute; top:-220px; left:50%; transform:translateX(-50%);
+    width:900px; height:600px; pointer-events:none;
+    background:radial-gradient(circle, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0) 70%);
+  }
+  .hero-inner{ position:relative; z-index:2; max-width:760px; }
+  .hero .meta-line{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--text-faint);
+    letter-spacing:0.04em; margin-bottom:20px; display:flex; align-items:center; gap:8px;
+  }
+  .hero .meta-line .pip{ width:6px; height:6px; border-radius:50%; background:var(--accent2); box-shadow:0 0 8px rgba(var(--accent2-rgb),0.8); }
+  .hero h1{ font-size:clamp(36px, 5.6vw, 62px); line-height:1.04; letter-spacing:-0.01em; }
+  .hero .sub{ margin-top:20px; font-size:clamp(16px,2vw,18.5px); color:var(--text-muted); max-width:560px; line-height:1.6; }
+  .hero .stat-row{ display:flex; gap:28px; margin-top:34px; flex-wrap:wrap; }
+  .hero .stat{ font-family:var(--font-mono); }
+  .hero .stat b{ display:block; font-family:var(--font-display); font-size:26px; color:var(--accent); font-weight:600; }
+  .hero .stat span{ font-size:11px; color:var(--text-faint); letter-spacing:0.04em; text-transform:uppercase; }
+  .hero .ctas{ margin-top:30px; display:flex; gap:14px; flex-wrap:wrap; }
+
+  .btn{
+    font-family:var(--font-body); font-weight:600; font-size:14.5px; cursor:pointer;
+    border-radius:10px; padding:12px 22px; border:1px solid transparent; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--accent); color:#1A1305; }
+  .btn-primary:hover{ background:var(--accent-strong); }
+  .btn-ghost{ background:transparent; border-color:var(--border); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--accent2); color:var(--accent2); }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:88px 0; scroll-margin-top:var(--header-h); }
+  section.alt{ background:var(--bg-alt); border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft); }
+  .section-head{ max-width:660px; margin-bottom:52px; }
+  .section-head h2{ font-size:clamp(28px,3.4vw,38px); margin-top:10px; }
+  .section-head .intro{ margin-top:18px; color:var(--text-muted); font-size:16px; line-height:1.7; }
+
+  .subhead{ margin:64px 0 32px; padding-top:44px; border-top:1px solid var(--border-soft); }
+  .subhead:first-of-type{ border-top:none; padding-top:0; margin-top:0; }
+  .subhead .eyebrow{ color:var(--accent2); }
+  .subhead h3{ font-size:22px; margin-top:8px; font-weight:500; }
+  .subhead p{ margin-top:10px; color:var(--text-muted); font-size:15px; max-width:620px; line-height:1.65; }
+
+  /* ---------- Timeline (Science) ---------- */
+  .timeline{ position:relative; max-width:840px; }
+  .timeline::before{
+    content:""; position:absolute; left:74px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--border), var(--border) 90%, transparent);
+  }
+  @media (max-width:640px){ .timeline::before{ left:0; } }
+  .t-item{ position:relative; display:grid; grid-template-columns:74px 1fr; gap:28px; padding-bottom:44px; }
+  .t-item:last-child{ padding-bottom:0; }
+  @media (max-width:640px){ .t-item{ grid-template-columns:1fr; gap:10px; padding-left:0; } .t-item .t-year{ padding-left:0; } }
+  .t-year{
+    font-family:var(--font-mono); font-size:14px; color:var(--accent2); font-weight:600;
+    padding-top:2px; position:relative; text-align:right;
+  }
+  @media (max-width:640px){ .t-year{ text-align:left; } }
+  .t-year::after{
+    content:""; position:absolute; right:-33px; top:6px; width:9px; height:9px; border-radius:50%;
+    background:var(--bg-alt); border:2px solid var(--accent2);
+  }
+  section:not(.alt) .t-year::after{ background:var(--bg); }
+  @media (max-width:640px){ .t-year::after{ display:none; } }
+  .t-body h3{ font-size:20px; font-weight:500; margin-bottom:9px; }
+  .t-body p{ color:var(--text-muted); font-size:15px; line-height:1.7; }
+  .cite-row{ margin-top:13px; display:flex; flex-wrap:wrap; gap:8px; }
+  .cite-chip{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint);
+    background:var(--surface); border:1px solid var(--border); border-radius:6px;
+    padding:4px 9px; cursor:pointer; transition:border-color .15s ease, color .15s ease;
+  }
+  .cite-chip:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---------- Generic interactive panel ---------- */
+  .ix-panel{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:32px; max-width:900px;
+  }
+  .ix-panel h3{ font-size:21px; font-weight:500; }
+  .ix-panel .ix-lead{ margin-top:10px; color:var(--text-muted); font-size:14.5px; line-height:1.65; max-width:640px; }
+
+  /* Income chart */
+  .toggle-row{ display:flex; gap:8px; flex-wrap:wrap; margin:22px 0 20px; }
+  .toggle-row button{
+    font-family:var(--font-mono); font-size:12px; font-weight:600; letter-spacing:0.02em;
+    background:var(--surface-2); border:1px solid var(--border); color:var(--text-muted);
+    border-radius:999px; padding:8px 16px; cursor:pointer; transition:all .15s ease;
+  }
+  .toggle-row button[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#1A1305; }
+  .toggle-row button:hover:not([aria-pressed="true"]){ border-color:var(--accent2); color:var(--text); }
+  .chart-wrap{ background:var(--bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px 20px 8px; }
+  .chart-caption{ margin-top:16px; font-size:13.5px; color:var(--text-muted); line-height:1.6; min-height:40px; }
+  .chart-note{ margin-top:12px; font-size:11.5px; color:var(--text-faint); font-family:var(--font-mono); line-height:1.5; }
+  .legend{ display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; font-size:12px; font-family:var(--font-mono); color:var(--text-muted); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:14px; height:3px; border-radius:2px; display:inline-block; }
+
+  /* PERMA profiler */
+  .perma-grid{ display:grid; grid-template-columns:1fr 300px; gap:40px; align-items:center; margin-top:24px; }
+  @media (max-width:760px){ .perma-grid{ grid-template-columns:1fr; } }
+  .perma-slider{ margin-bottom:20px; }
+  .perma-slider .ps-head{ display:flex; justify-content:space-between; font-size:14px; margin-bottom:8px; }
+  .perma-slider .ps-head b{ font-weight:600; }
+  .perma-slider .ps-head span{ font-family:var(--font-mono); color:var(--accent2); }
+  input[type=range]{
+    -webkit-appearance:none; width:100%; height:5px; border-radius:3px; background:var(--surface-3); outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--accent);
+    cursor:pointer; border:2px solid var(--bg); box-shadow:0 0 0 1px var(--accent);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:18px; height:18px; border-radius:50%; background:var(--accent); cursor:pointer; border:2px solid var(--bg);
+  }
+  .perma-score{ text-align:center; margin-top:12px; }
+  .perma-score .num{ font-family:var(--font-display); font-size:38px; color:var(--accent); }
+  .perma-score .lbl{ font-size:13px; color:var(--text-muted); margin-top:4px; }
+
+  /* Flow zone */
+  .flow-wrap{ display:flex; gap:32px; flex-wrap:wrap; align-items:flex-start; margin-top:22px; }
+  .flow-svg-box{ flex-shrink:0; }
+  .flow-result{ flex-grow:1; min-width:220px; padding-top:10px; }
+  .flow-result .fr-zone{ font-family:var(--font-display); font-size:24px; color:var(--accent); margin-bottom:8px; }
+  .flow-result .fr-desc{ font-size:14px; color:var(--text-muted); line-height:1.65; }
+  .flow-hint{ font-size:12px; color:var(--text-faint); font-family:var(--font-mono); margin-top:14px; }
+
+  /* Practices grid */
+  .practices-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:20px; }
+  .p-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:26px; display:flex; flex-direction:column; gap:12px;
+  }
+  .p-card h3{ font-size:19px; font-weight:500; }
+  .p-card p{ color:var(--text-muted); font-size:14.5px; line-height:1.65; flex-grow:1; }
+  .p-card-foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:6px; flex-wrap:wrap; }
+  .try-btn{
+    font-family:var(--font-mono); font-size:12px; font-weight:600; letter-spacing:0.02em;
+    background:transparent; border:1px solid var(--accent2); color:var(--accent2);
+    border-radius:8px; padding:7px 13px; cursor:pointer; transition:background .15s ease, color .15s ease;
+  }
+  .try-btn:hover{ background:rgba(var(--accent2-rgb),0.12); }
+  .p-widget{
+    display:none; margin-top:10px; padding:18px; border-radius:12px; background:var(--surface-2);
+    border:1px solid var(--border);
+  }
+  .p-widget.open{ display:block; }
+  .p-widget .w-close{
+    float:right; background:none; border:none; color:var(--text-faint); font-family:var(--font-mono);
+    font-size:11px; cursor:pointer; text-decoration:underline; text-underline-offset:2px;
+  }
+  .p-widget .w-close:hover{ color:var(--text); }
+  .p-widget h4{ font-size:14px; font-weight:600; color:var(--text); margin-bottom:12px; }
+  .p-widget input[type=text]{
+    width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text);
+    border-radius:8px; padding:9px 11px; font-family:var(--font-body); font-size:14px; margin-bottom:8px;
+  }
+  .p-widget input[type=text]:focus{ border-color:var(--accent); }
+  .w-response{ margin-top:10px; font-size:13.5px; color:var(--accent2); min-height:20px; line-height:1.5; }
+  .w-btn{
+    font-family:var(--font-body); font-weight:600; font-size:13px; background:var(--accent); color:#1A1305;
+    border:none; border-radius:8px; padding:9px 16px; cursor:pointer; margin-top:2px;
+  }
+  .w-btn:hover{ background:var(--accent-strong); }
+
+  .breathe-stage{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:10px 0 4px; }
+  .breathe-circle{
+    width:110px; height:110px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(var(--accent-rgb),0.9), rgba(var(--accent-rgb),0.25));
+    box-shadow:0 0 40px rgba(var(--accent-rgb),0.25);
+    transform:scale(0.7); transition:transform 4s ease-in-out;
+  }
+  .breathe-phase{ font-family:var(--font-mono); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); }
+  .timer-num{ font-family:var(--font-mono); font-size:32px; color:var(--accent); text-align:center; margin:6px 0; font-variant-numeric:tabular-nums; }
+  .timer-row{ display:flex; gap:8px; justify-content:center; }
+
+  /* Myths & terms */
+  .myths-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:16px; }
+  .myth-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; cursor:pointer;
+    transition:border-color .15s ease;
+  }
+  .myth-card:hover{ border-color:var(--accent2); }
+  .myth-card .m-statement{ font-size:15px; line-height:1.5; }
+  .myth-choices{ display:flex; gap:10px; margin-top:16px; }
+  .myth-choices button{
+    flex:1; font-family:var(--font-mono); font-size:12px; font-weight:600; padding:8px 0; border-radius:8px;
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-muted); cursor:pointer;
+  }
+  .myth-choices button:hover{ border-color:var(--accent); color:var(--text); }
+  .myth-reveal{ display:none; margin-top:16px; padding-top:16px; border-top:1px solid var(--border-soft); }
+  .myth-reveal.show{ display:block; }
+  .myth-verdict{ font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; padding:3px 9px; border-radius:5px; display:inline-block; margin-bottom:10px; }
+  .myth-verdict.myth{ background:rgba(var(--rose-rgb),0.15); color:var(--rose); }
+  .myth-verdict.fact{ background:rgba(var(--accent2-rgb),0.15); color:var(--accent2); }
+  .myth-verdict.complicated{ background:rgba(var(--accent-rgb),0.15); color:var(--accent); }
+  .myth-explain{ font-size:13.5px; color:var(--text-muted); line-height:1.6; }
+  .myths-score{ margin-top:24px; font-family:var(--font-mono); font-size:13px; color:var(--text-muted); }
+  .myths-score b{ color:var(--accent); }
+
+  .glossary-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:14px; margin-top:8px; perspective:1200px; }
+  .g-card{ height:150px; cursor:pointer; }
+  .g-card-inner{
+    position:relative; width:100%; height:100%; transition:transform .5s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d;
+  }
+  .g-card.flipped .g-card-inner{ transform:rotateY(180deg); }
+  .g-face{
+    position:absolute; inset:0; border-radius:12px; border:1px solid var(--border); padding:18px;
+    backface-visibility:hidden; display:flex; align-items:center;
+  }
+  .g-front{ background:var(--surface-2); }
+  .g-front .term{ font-family:var(--font-display); font-size:17px; font-weight:500; }
+  .g-back{ background:var(--surface-3); transform:rotateY(180deg); }
+  .g-back .def{ font-size:12.5px; color:var(--text-muted); line-height:1.55; }
+  .g-hint{ position:absolute; bottom:10px; right:14px; font-family:var(--font-mono); font-size:10px; color:var(--text-faint); }
+
+  /* Quiz */
+  .quiz-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:36px; max-width:760px;
+  }
+  .quiz-scale-label{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); margin-bottom:26px; }
+  fieldset.q-row{ border:none; padding:0; margin:0 0 26px; }
+  fieldset.q-row legend{ font-size:15.5px; margin-bottom:12px; padding:0; }
+  .q-pills{ display:flex; gap:8px; flex-wrap:wrap; }
+  .q-pills label{
+    width:38px; height:38px; border-radius:9px; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:13px;
+    color:var(--text-muted); cursor:pointer; transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .q-pills input{ position:absolute; opacity:0; pointer-events:none; }
+  .q-pills input:checked + label{ background:var(--accent); border-color:var(--accent); color:#1A1305; }
+  .q-pills label:hover{ border-color:var(--accent2); color:var(--text); }
+  .quiz-actions{ display:flex; align-items:center; gap:16px; margin-top:8px; flex-wrap:wrap; }
+  .quiz-note{ font-size:12.5px; color:var(--text-faint); margin-top:6px; }
+  .quiz-result{
+    margin-top:26px; padding:20px; border-radius:12px; background:var(--surface-2);
+    border:1px solid var(--border-soft); display:none;
+  }
+  .quiz-result.show{ display:block; }
+  .quiz-result .score-num{ font-family:var(--font-display); font-size:32px; color:var(--accent); }
+  .quiz-result .band-label{ font-size:16px; margin-top:4px; }
+  .quiz-disclaimer{
+    margin-top:22px; font-size:12.5px; color:var(--text-faint); line-height:1.6;
+    border-top:1px solid var(--border-soft); padding-top:18px;
+  }
+
+  /* WHR chart */
+  .whr-chart{ margin-top:20px; }
+  .whr-row{ display:grid; grid-template-columns:26px 130px 1fr 56px; align-items:center; gap:12px; margin-bottom:9px; font-size:13px; }
+  .whr-row .rk{ font-family:var(--font-mono); color:var(--text-faint); }
+  .whr-row .cn{ font-weight:500; }
+  .whr-bar-track{ height:9px; background:var(--surface-3); border-radius:5px; overflow:hidden; }
+  .whr-bar-fill{ height:100%; background:linear-gradient(90deg, var(--accent2), var(--accent)); border-radius:5px; width:0; transition:width 1s ease; }
+  .whr-row .sc{ font-family:var(--font-mono); text-align:right; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+
+  /* Resources */
+  .res-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:56px; }
+  @media (max-width:860px){ .res-grid{ grid-template-columns:1fr; } }
+  .res-block h3{ font-size:14px; font-family:var(--font-mono); letter-spacing:0.06em; text-transform:uppercase; color:var(--text-faint); margin-bottom:18px; }
+  .res-list{ list-style:none; margin:0 0 40px; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .res-list:last-child{ margin-bottom:0; }
+  .researcher-row{ display:flex; flex-direction:column; gap:2px; }
+  .researcher-row .name{ font-weight:600; font-size:14.5px; }
+  .researcher-row .desc{ font-size:13.5px; color:var(--text-muted); }
+  .book-row{ font-size:14px; }
+  .book-row .title{ font-style:italic; font-family:var(--font-display); font-size:15.5px; }
+  .book-row .meta{ color:var(--text-faint); font-size:12.5px; font-family:var(--font-mono); margin-top:2px; }
+  .study-row{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--text-muted); line-height:1.5;
+    padding:10px 12px; border-radius:8px; border:1px solid transparent;
+  }
+  .study-row .key{ color:var(--accent2); margin-right:8px; }
+  .study-row.flash{ border-color:var(--accent); background:rgba(var(--accent-rgb),0.08); }
+  .journal-row .name{ font-weight:600; font-size:14px; }
+  .journal-row .desc{ font-size:13px; color:var(--text-muted); }
+
+  footer.site{ padding:44px 0; border-top:1px solid var(--border-soft); }
+  footer.site p{ font-size:12.5px; color:var(--text-faint); text-align:center; }
+</style>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo">Eudaimonia<span class="dot">·</span></div>
+    <ul class="nav-links">
+      <li><a href="#science" data-i18n="nav.science">Science</a></li>
+      <li><a href="#practices" data-i18n="nav.practices">Practices</a></li>
+      <li><a href="#myths" data-i18n="nav.myths">Myths &amp; Terms</a></li>
+      <li><a href="#quiz" data-i18n="nav.quiz">Self-Assessment</a></li>
+      <li><a href="#resources" data-i18n="nav.resources">Resources</a></li>
+    </ul>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="meta-line"><span class="pip"></span><span data-i18n="hero.meta">Field established 1998 · Seligman's APA address</span></div>
+    <h1 data-i18n="hero.title">The Science of Happiness</h1>
+    <p class="sub" data-i18n="hero.sub">A research-grounded tour of what actually moves well-being — from set-point theory to the interventions with evidence behind them.</p>
+    <div class="stat-row">
+      <div class="stat"><b>12</b><span data-i18n="hero.stat1">Theories &amp; findings</span></div>
+      <div class="stat"><b>7</b><span data-i18n="hero.stat2">Evidence-based practices</span></div>
+      <div class="stat"><b>9</b><span data-i18n="hero.stat3">Interactive tools</span></div>
+      <div class="stat"><b>29</b><span data-i18n="hero.stat4">Cited studies</span></div>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#science" data-i18n="hero.cta1">Explore the research</a>
+      <a class="btn btn-ghost" href="#quiz" data-i18n="hero.cta2">Take the assessment</a>
+    </div>
+  </div>
+</section>
+
+<section id="science">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="science.eyebrow">PART ONE</span>
+      <h2 data-i18n="science.heading">A timeline of the science</h2>
+      <p class="intro" data-i18n="science.intro">Positive psychology emerged as a distinct field in 1998, when Martin Seligman, then president of the American Psychological Association, called for research on what makes life worth living — not only what makes it go wrong. Twelve findings below trace how the field built, tested, and in places corrected itself.</p>
+    </div>
+
+    <div class="timeline" id="timelineList"></div>
+
+    <div class="subhead">
+      <span class="eyebrow" data-i18n="permaWidget.eyebrow">TRY IT</span>
+      <h3 data-i18n="permaWidget.heading">The PERMA Profiler</h3>
+      <p data-i18n="permaWidget.intro">Rate yourself on each of Seligman's five pillars. The pentagon redraws as you move the sliders — there's no "pass" score, only a shape.</p>
+    </div>
+    <div class="ix-panel">
+      <div class="perma-grid">
+        <div id="permaSliders"></div>
+        <div>
+          <svg id="permaRadar" viewBox="0 0 260 260" width="260" height="260"></svg>
+          <div class="perma-score">
+            <div class="num" id="permaScoreNum">—</div>
+            <div class="lbl" id="permaScoreLabel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subhead">
+      <span class="eyebrow" data-i18n="incomeChart.eyebrow">TRY IT</span>
+      <h3 data-i18n="incomeChart.heading">Income and well-being, three ways</h3>
+      <p data-i18n="incomeChart.intro">The same question, tested three times over thirteen years. Toggle between the studies to see the science correct itself in real time.</p>
+    </div>
+    <div class="ix-panel">
+      <div class="toggle-row" id="incomeToggle">
+        <button type="button" data-model="2010" aria-pressed="true" data-i18n="incomeChart.toggle2010">2010 — The plateau</button>
+        <button type="button" data-model="2021" aria-pressed="false" data-i18n="incomeChart.toggle2021">2021 — Questioned</button>
+        <button type="button" data-model="2023" aria-pressed="false" data-i18n="incomeChart.toggle2023">2023 — Resolved</button>
+      </div>
+      <div class="chart-wrap">
+        <svg id="incomeChartSvg" viewBox="0 0 600 300" width="100%"></svg>
+        <div class="legend" id="incomeLegend"></div>
+      </div>
+      <p class="chart-caption" id="incomeCaption"></p>
+      <p class="chart-note" data-i18n="incomeChart.note">Curves are simplified illustrations of each study's reported pattern, not the original plotted data.</p>
+    </div>
+  </div>
+</section>
+
+<section id="practices" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="practices.eyebrow">PART TWO</span>
+      <h2 data-i18n="practices.heading">Interventions with evidence behind them</h2>
+      <p class="intro" data-i18n="practices.intro">Unlike folk advice, these practices have been tested in controlled studies. Effect sizes vary — and replication in this field, as in most of psychology, is uneven — but each has been observed repeatedly across independent samples. Every card below has something to try.</p>
+    </div>
+
+    <div class="practices-grid">
+
+      <div class="p-card">
+        <h3 data-i18n="practiceItems.gratitude.title">Gratitude Journaling</h3>
+        <p data-i18n="practiceItems.gratitude.body">Participants who recorded weekly reasons for gratitude reported greater life satisfaction and fewer physical complaints than those who logged hassles or neutral events.</p>
+        <div class="p-card-foot">
+          <span class="cite-chip" data-cite="EMM03">[EMM03]</span>
+          <button class="try-btn" data-toggle="w-gratitude" data-i18n="practices.tryIt">Try it</button>
+        </div>
+        <div class="p-widget" id="w-gratitude">
+          <button class="w-close" data-toggle="w-gratitude" data-i18n="practices.close">Close</button>
+          <h4 data-i18n="gratitudeWidget.prompt">What are three things you're grateful for today?</h4>
+          <input type="text" id="g1" data-i18n-ph="gratitudeWidget.ph1" placeholder="First…">
+          <input type="text" id="g2" data-i18n-ph="gratitudeWidget.ph2" placeholder="Second…">
+          <input type="text" id="g3" data-i18n-ph="gratitudeWidget.ph3" placeholder="Third…">
+          <button class="w-btn" id="gratitudeBtn" data-i18n="gratitudeWidget.button">Reflect</button>
+          <p class="w-response" id="gratitudeResponse"></p>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <h3 data-i18n="practiceItems.kindness.title">Acts of Kindness</h3>
+        <p data-i18n="practiceItems.kindness.body">Performing five kind acts in a single day produced larger gains in well-being than spreading the same acts across a week — variety and clustering both matter.</p>
+        <div class="p-card-foot">
+          <span class="cite-chip" data-cite="LSS05">[LSS05]</span>
+          <button class="try-btn" data-toggle="w-kindness" data-i18n="practices.tryIt">Try it</button>
+        </div>
+        <div class="p-widget" id="w-kindness">
+          <button class="w-close" data-toggle="w-kindness" data-i18n="practices.close">Close</button>
+          <h4 data-i18n="kindnessWidget.heading">An idea for today</h4>
+          <p class="w-response" id="kindnessIdea" style="min-height:44px;"></p>
+          <button class="w-btn" id="kindnessBtn" data-i18n="kindnessWidget.button">New idea</button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <h3 data-i18n="practiceItems.savoring.title">Savoring</h3>
+        <p data-i18n="practiceItems.savoring.body">Deliberately slowing down to notice and prolong a positive experience — a meal, a view, a compliment — strengthens the emotional signal it leaves behind.</p>
+        <div class="p-card-foot">
+          <span class="cite-chip" data-cite="BRY07">[BRY07]</span>
+          <button class="try-btn" data-toggle="w-savoring" data-i18n="practices.tryIt">Try it</button>
+        </div>
+        <div class="p-widget" id="w-savoring">
+          <button class="w-close" data-toggle="w-savoring" data-i18n="practices.close">Close</button>
+          <h4 data-i18n="savoringWidget.heading">A savoring prompt</h4>
+          <p class="w-response" id="savoringPrompt" style="min-height:44px;"></p>
+          <button class="w-btn" id="savoringBtn" data-i18n="savoringWidget.button">New prompt</button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <h3 data-i18n="practiceItems.flow.title">Flow</h3>
+        <p data-i18n="practiceItems.flow.body">When a challenge closely matches skill, attention narrows and self-consciousness fades into a state of deep, intrinsically rewarding absorption.</p>
+        <div class="p-card-foot">
+          <span class="cite-chip" data-cite="CSI90">[CSI90]</span>
+          <button class="try-btn" data-toggle="w-flow" data-i18n="practices.tryIt">Try it</button>
+        </div>
+        <div class="p-widget" id="w-flow">
+          <button class="w-close" data-toggle="w-flow" data-i18n="practices.close">Close</button>
+          <h4 data-i18n="flowZone.heading">Find your zone</h4>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;" data-i18n="flowZone.instructions">Click inside the grid where today's challenge level meets your skill level.</p>
+          <div class="flow-wrap">
+            <div class="flow-svg-box">
+              <svg id="flowSvg" viewBox="0 0 240 240" width="240" height="240"></svg>
+            </div>
+            <div class="flow-result">
+              <div class="fr-zone" id="flowZoneName">—</div>
+              <div class="fr-desc" id="flowZoneDesc"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <h3 data-i18n="practiceItems.mindfulness.title">Mindfulness Practice</h3>
+        <p data-i18n="practiceItems.mindfulness.body">Meta-analyses of mindfulness-based interventions show small-to-moderate but consistent improvements in well-being and reductions in anxiety and rumination.</p>
+        <div class="p-card-foot">
+          <span class="cite-chip" data-cite="KHO13">[KHO13]</span>
+          <button class="try-btn" data-toggle="w-breathe" data-i18n="practices.tryIt">Try it</button>
+        </div>
+        <div class="p-widget" id="w-breathe">
+          <button class="w-close" data-toggle="w-breathe" data-i18n="practices.close">Close</button>
+          <h4 data-i18n="breathingWidget.heading">Box breathing</h4>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;" data-i18n="breathingWidget.instructions">Follow the circle: inhale as it grows, hold, exhale as it shrinks, hold.</p>
+          <div class="breathe-stage">
+            <div class="breathe-circle" id="breatheCircle"></div>
+            <div class="breathe-phase" id="breathePhase">—</div>
+            <button class="w-btn" id="breatheBtn" data-i18n="breathingWidget.start">Start</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <h3 data-i18n="practiceItems.relationships.title">Investing in Relationships</h3>
+        <p data-i18n="practiceItems.relationships.body">Time and attention directed toward close relationships is one of the few inputs to well-being that keeps paying returns rather than fading with adaptation.</p>
+        <div class="p-card-foot">
+          <span class="cite-chip" data-cite="WAL">[WAL]</span>
+          <button class="try-btn" data-toggle="w-relationships" data-i18n="practices.tryIt">Try it</button>
+        </div>
+        <div class="p-widget" id="w-relationships">
+          <button class="w-close" data-toggle="w-relationships" data-i18n="practices.close">Close</button>
+          <h4 data-i18n="relationshipsWidget.heading">A check-in prompt</h4>
+          <p class="w-response" id="relationshipsPrompt" style="min-height:44px;"></p>
+          <button class="w-btn" id="relationshipsBtn" data-i18n="relationshipsWidget.button">New prompt</button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <h3 data-i18n="practiceItems.exercise.title">Physical Activity</h3>
+        <p data-i18n="practiceItems.exercise.body">Regular moderate exercise is associated with meaningfully reduced depressive symptoms, with effects comparable to some psychotherapeutic interventions in meta-analytic review.</p>
+        <div class="p-card-foot">
+          <span class="cite-chip" data-cite="SCH16">[SCH16]</span>
+          <button class="try-btn" data-toggle="w-exercise" data-i18n="practices.tryIt">Try it</button>
+        </div>
+        <div class="p-widget" id="w-exercise">
+          <button class="w-close" data-toggle="w-exercise" data-i18n="practices.close">Close</button>
+          <h4 data-i18n="exerciseWidget.heading">Two-minute mover</h4>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;" data-i18n="exerciseWidget.instructions">Stand up. Start the timer. Move however you like until it ends.</p>
+          <div class="timer-num" id="exerciseTimer">02:00</div>
+          <div class="timer-row">
+            <button class="w-btn" id="exerciseBtn" data-i18n="exerciseWidget.start">Start</button>
+            <button class="try-btn" id="exerciseResetBtn" data-i18n="exerciseWidget.reset">Reset</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="myths">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="myths.eyebrow">PART THREE</span>
+      <h2 data-i18n="myths.heading">Myths, facts, and terms worth knowing</h2>
+      <p class="intro" data-i18n="myths.intro">Guess before you read the explanation — the science of happiness is full of claims that sound obviously true and turn out to be more complicated.</p>
+    </div>
+    <div class="myths-grid" id="mythsGrid"></div>
+    <p class="myths-score" id="mythsScore"></p>
+
+    <div class="subhead">
+      <span class="eyebrow" data-i18n="glossary.eyebrow">GLOSSARY</span>
+      <h3 data-i18n="glossary.heading">Key terms, flipped</h3>
+      <p data-i18n="glossary.intro">Click a card to reveal the definition.</p>
+    </div>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+</section>
+
+<section id="quiz" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="quiz.eyebrow">PART FOUR</span>
+      <h2 data-i18n="quiz.heading">Satisfaction With Life Scale</h2>
+      <p class="intro" data-i18n="quiz.intro">A five-item scale developed by Ed Diener and colleagues in 1985, still among the most widely used well-being measures in research. Rate how much you agree with each statement — there are no right answers.</p>
+    </div>
+
+    <div class="quiz-card">
+      <p class="quiz-scale-label" data-i18n="quiz.scaleLabel">1 = Strongly disagree · 7 = Strongly agree</p>
+      <form id="quizForm">
+        <fieldset class="q-row">
+          <legend data-i18n="quiz.items.q1">In most ways, my life is close to my ideal.</legend>
+          <div class="q-pills" data-q="q1"></div>
+        </fieldset>
+        <fieldset class="q-row">
+          <legend data-i18n="quiz.items.q2">The conditions of my life are excellent.</legend>
+          <div class="q-pills" data-q="q2"></div>
+        </fieldset>
+        <fieldset class="q-row">
+          <legend data-i18n="quiz.items.q3">I am satisfied with my life.</legend>
+          <div class="q-pills" data-q="q3"></div>
+        </fieldset>
+        <fieldset class="q-row">
+          <legend data-i18n="quiz.items.q4">So far, I have gotten the important things I want in life.</legend>
+          <div class="q-pills" data-q="q4"></div>
+        </fieldset>
+        <fieldset class="q-row">
+          <legend data-i18n="quiz.items.q5">If I could live my life over, I would change almost nothing.</legend>
+          <div class="q-pills" data-q="q5"></div>
+        </fieldset>
+        <div class="quiz-actions">
+          <button type="submit" class="w-btn" data-i18n="quiz.button">See my score</button>
+        </div>
+        <p class="quiz-note" id="quizIncomplete" style="display:none;" data-i18n="quiz.incomplete">Answer all five statements to see your score.</p>
+      </form>
+
+      <div class="quiz-result" id="quizResult">
+        <div class="score-num" id="quizScoreNum">—</div>
+        <div class="band-label" id="quizBandLabel"></div>
+        <button class="try-btn" id="quizRetake" style="margin-top:14px;" data-i18n="quiz.retake">Retake</button>
+      </div>
+
+      <p class="quiz-disclaimer" data-i18n="quiz.disclaimer">This is a research instrument for self-reflection, not a clinical or diagnostic tool. If you're struggling, consider talking to a professional or someone you trust.</p>
+    </div>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="resources.eyebrow">PART FIVE</span>
+      <h2 data-i18n="resources.heading">Researchers, books, and sources</h2>
+      <p class="intro" data-i18n="resources.intro">The World Happiness Report ranks countries by life evaluation — the Cantril Ladder — not moment-to-moment emotion. Its 2026 top ten:</p>
+    </div>
+
+    <div class="whr-chart" id="whrChart"></div>
+    <p class="chart-note" style="margin-top:16px;" data-i18n="resources.whrSource">World Happiness Report 2026 — Gallup, Oxford Wellbeing Research Centre &amp; UN Sustainable Development Solutions Network. [WHR26]</p>
+
+    <div class="res-grid" style="margin-top:60px;">
+      <div class="res-block">
+        <h3 data-i18n="resources.researchersHeading">Researchers to know</h3>
+        <ul class="res-list" id="researchersList"></ul>
+
+        <h3 data-i18n="resources.booksHeading">Books for general readers</h3>
+        <ul class="res-list" id="booksList"></ul>
+      </div>
+
+      <div class="res-block">
+        <h3 data-i18n="resources.studiesHeading">Key studies cited on this page</h3>
+        <ul class="res-list" id="studiesList" style="gap:4px;"></ul>
+
+        <h3 data-i18n="resources.journalsHeading">Journals &amp; organizations</h3>
+        <ul class="res-list" id="journalsList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p data-i18n="footer.note">Built as an educational overview. Not a substitute for professional mental health care.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+var STR = {
+    en: {
+      nav:{science:"Science",practices:"Practices",myths:"Myths & Terms",quiz:"Self-Assessment",resources:"Resources"},
+      hero:{
+        title:"The Science of Happiness",
+        sub:"A research-grounded tour of what actually moves well-being — from set-point theory to the interventions with evidence behind them.",
+        meta:"Field established 1998 · Seligman's APA address",
+        stat1:"Theories & findings", stat2:"Evidence-based practices", stat3:"Interactive tools", stat4:"Cited studies",
+        cta1:"Explore the research", cta2:"Take the assessment"
+      },
+      science:{eyebrow:"PART ONE",heading:"A timeline of the science",
+        intro:"Positive psychology emerged as a distinct field in 1998, when Martin Seligman, then president of the American Psychological Association, called for research on what makes life worth living — not only what makes it go wrong. Twelve findings below trace how the field built, tested, and in places corrected itself."},
+      theories:{
+        harvard:{title:"The Strongest Predictor: Relationships", body:"Now in its ninth decade, the Harvard Study of Adult Development has tracked the same individuals since 1938. Its most consistent finding: the quality of close relationships predicts long-term health and happiness better than wealth, fame, or social class."},
+        treadmill:{title:"The Hedonic Treadmill", body:"Humans adapt quickly to positive and negative life changes, returning to a relatively stable baseline of well-being. Brickman and Campbell coined the term in 1971; a famous 1978 study found lottery winners were, months later, no happier than a comparison group."},
+        easterlin:{title:"The Easterlin Paradox", body:"Within any country, richer people report more happiness than poorer people at a given moment. Yet as national income rose for decades after World War II, average happiness in many countries barely moved — suggesting relative income and adaptation matter as much as absolute wealth."},
+        sdt:{title:"Self-Determination Theory", body:"Edward Deci and Richard Ryan proposed that well-being depends on satisfying three basic psychological needs: autonomy, competence, and relatedness — regardless of culture or circumstance."},
+        twoselves:{title:"Two Selves, Two Measures", body:"Daniel Kahneman distinguished the experiencing self, which lives each moment, from the remembering self, which evaluates a whole episode by its peak and its end. The two rarely agree, which is why memory of an event can diverge sharply from how it felt to live through."},
+        broadenbuild:{title:"Broaden-and-Build Theory", body:"Barbara Fredrickson proposed that positive emotions momentarily widen attention and behavior, building durable psychological, social, and physical resources over time. A popularized 3-to-1 positivity ratio drawn from this work was later challenged on methodological grounds."},
+        badstronger:{title:"Bad Is Stronger Than Good", body:"A wide-ranging review found that negative events, emotions, and feedback consistently affect people more strongly than positive ones of equal size — a negativity bias that helps explain why building well-being takes deliberate, repeated effort."},
+        sustainablepie:{title:"The Sustainable Happiness Pie", body:"A widely cited estimate attributes roughly 50% of variance in well-being to genetics, 10% to life circumstances, and 40% to intentional activity. The figures describe variance across populations, not a formula for any one person, and the model has drawn criticism for overstating precision."},
+        plateau2010:{title:"The First Income Plateau", body:"Daniel Kahneman and Angus Deaton found that life evaluation rises steadily with income, but day-to-day emotional well-being stops improving beyond roughly $75,000 a year — one of the most cited numbers in the science of happiness."},
+        perma:{title:"The PERMA Model", body:"Martin Seligman's framework identifies five measurable pillars of flourishing: Positive emotion, Engagement, Relationships, Meaning, and Accomplishment. Unlike single-factor models, PERMA treats well-being as a construct with independent, non-interchangeable components."},
+        plateau2021:{title:"The Plateau Questioned", body:"Using real-time smartphone reports rather than recalled ratings, Matthew Killingsworth found experienced well-being kept rising with income well past $75,000, with no plateau in sight — directly contradicting the 2010 finding."},
+        plateau2023:{title:"The Conflict Resolved", body:"Kahneman and Killingsworth ran an adversarial collaboration to test both findings against the same data. For roughly 80% of people, well-being keeps rising with income indefinitely. For the least happy fifth, it rises only to about $100,000, then stalls."}
+      },
+      practices:{eyebrow:"PART TWO",heading:"Interventions with evidence behind them",
+        intro:"Unlike folk advice, these practices have been tested in controlled studies. Effect sizes vary — and replication in this field, as in most of psychology, is uneven — but each has been observed repeatedly across independent samples. Every card below has something to try.",
+        tryIt:"Try it", close:"Close"},
+      practiceItems:{
+        gratitude:{title:"Gratitude Journaling", body:"Participants who recorded weekly reasons for gratitude reported greater life satisfaction and fewer physical complaints than those who logged hassles or neutral events."},
+        kindness:{title:"Acts of Kindness", body:"Performing five kind acts in a single day produced larger gains in well-being than spreading the same acts across a week — variety and clustering both matter."},
+        savoring:{title:"Savoring", body:"Deliberately slowing down to notice and prolong a positive experience — a meal, a view, a compliment — strengthens the emotional signal it leaves behind."},
+        flow:{title:"Flow", body:"When a challenge closely matches skill, attention narrows and self-consciousness fades into a state of deep, intrinsically rewarding absorption."},
+        mindfulness:{title:"Mindfulness Practice", body:"Meta-analyses of mindfulness-based interventions show small-to-moderate but consistent improvements in well-being and reductions in anxiety and rumination."},
+        relationships:{title:"Investing in Relationships", body:"Time and attention directed toward close relationships is one of the few inputs to well-being that keeps paying returns rather than fading with adaptation."},
+        exercise:{title:"Physical Activity", body:"Regular moderate exercise is associated with meaningfully reduced depressive symptoms, with effects comparable to some psychotherapeutic interventions in meta-analytic review."}
+      },
+      gratitudeWidget:{
+        prompt:"What are three things you're grateful for today?", ph1:"First…", ph2:"Second…", ph3:"Third…", button:"Reflect",
+        responses:["Noticing what's good is itself a trainable skill — you just practiced it.","Small, specific moments like these are what the research participants recorded too.","Well noted. Gratitude compounds most when it's specific, like what you wrote."],
+        emptyWarning:"Try naming at least one thing before reflecting."
+      },
+      kindnessWidget:{button:"New idea", heading:"An idea for today",
+        ideas:["Send a specific, genuine compliment to someone you don't thank often.","Cover a small cost for someone — coffee, a toll, a shared bill — without mentioning it.","Give a stranger your full, undistracted attention for one conversation.","Write a short thank-you note to someone whose help you never properly acknowledged.","Offer to take a task off someone's plate this week, no strings attached.","Introduce two people who could genuinely help each other."]},
+      savoringWidget:{button:"New prompt", heading:"A savoring prompt",
+        prompts:["Recall a moment this week you almost let pass by. What made it good?","Name one thing you can see, hear, and feel right now that you appreciate.","Think of a small pleasure you have tomorrow. Plan to notice it fully.","What's one thing about today you'd want to remember a year from now?","Who made your week better, even briefly? What exactly did they do?"]},
+      relationshipsWidget:{button:"New prompt", heading:"A check-in prompt",
+        prompts:["Who haven't you spoken to in a while who'd be glad to hear from you?","What's one thing you appreciate about someone close to you that you've never said out loud?","Who could you ask a real question of today — not 'how are you,' but something specific?","Is there a relationship you've been letting run on autopilot? What would re-investing look like?","Who showed up for you recently in a way worth acknowledging?"]},
+      breathingWidget:{heading:"Box breathing", instructions:"Follow the circle: inhale as it grows, hold, exhale as it shrinks, hold.", start:"Start", stop:"Stop",
+        phaseInhale:"Inhale", phaseHold:"Hold", phaseExhale:"Exhale"},
+      exerciseWidget:{heading:"Two-minute mover", instructions:"Stand up. Start the timer. Move however you like until it ends.",
+        start:"Start", pause:"Pause", reset:"Reset", done:"Nicely done. That's a real, if small, dose of what the research measured."},
+      flowZone:{heading:"Find your zone", instructions:"Click inside the grid where today's challenge level meets your skill level.",
+        axisChallenge:"Challenge →", axisSkill:"Skill →", tapHint:"Click or tap anywhere in the grid.",
+        zones:{
+          flow:{label:"Flow", desc:"Challenge and skill are both high and closely matched — deep, effortless-feeling absorption."},
+          arousal:{label:"Arousal", desc:"Challenge is a step ahead of skill — energizing, but with a slight edge of stretch."},
+          control:{label:"Control", desc:"Skill is a step ahead of challenge — confident and capable, without much tension."},
+          relaxation:{label:"Relaxation", desc:"Skill is high and challenge is low — easy and pleasant, but not very stimulating."},
+          boredom:{label:"Boredom", desc:"Challenge and skill are both low, and skill outweighs what's being asked — understimulated."},
+          apathy:{label:"Apathy", desc:"Challenge and skill are both low — the least engaged state, worth changing something about."},
+          worry:{label:"Worry", desc:"Challenge is a step ahead of skill from a low base — uncertain and a little anxious."},
+          anxiety:{label:"Anxiety", desc:"Challenge is far ahead of skill — overwhelming, with little sense of control."}
+        }},
+      permaWidget:{eyebrow:"TRY IT", heading:"The PERMA Profiler",
+        intro:"Rate yourself on each of Seligman's five pillars. The pentagon redraws as you move the sliders — there's no “pass” score, only a shape.",
+        pillars:{P:"Positive emotion", E:"Engagement", R:"Relationships", M:"Meaning", A:"Accomplishment"},
+        scoreLabel:"Flourishing score", bandLow:"Room to grow", bandMid:"Steady", bandHigh:"Flourishing"},
+      incomeChart:{eyebrow:"TRY IT", heading:"Income and well-being, three ways",
+        intro:"The same question, tested three times over thirteen years. Toggle between the studies to see the science correct itself in real time.",
+        toggle2010:"2010 — The plateau", toggle2021:"2021 — Questioned", toggle2023:"2023 — Resolved",
+        caption2010:"Life evaluation rose with income, but day-to-day emotional well-being stopped improving past about $75,000 a year.",
+        caption2021:"Real-time reports found well-being climbing well past $75,000, with no plateau in sight.",
+        caption2023:"For about 80% of people, well-being keeps rising with income. For the least happy fifth, it levels off around $100,000.",
+        legendMajority:"Happy majority (~80%)", legendMinority:"Least happy fifth", legendSingle:"Reported well-being",
+        yLow:"Lower", yHigh:"Higher", xLabel:"Household income (thousands, USD)",
+        note:"Curves are simplified illustrations of each study's reported pattern, not the original plotted data."},
+      myths:{eyebrow:"PART THREE", heading:"Myths, facts, and terms worth knowing",
+        intro:"Guess before you read the explanation — the science of happiness is full of claims that sound obviously true and turn out to be more complicated.",
+        trueBtn:"True", falseBtn:"False", verdictMyth:"Myth", verdictFact:"Fact", verdictComplicated:"It's complicated",
+        scorePrefix:"You've opened", scoreSuffix:"of 6"},
+      glossary:{eyebrow:"GLOSSARY", heading:"Key terms, flipped", intro:"Click a card to reveal the definition."},
+      quiz:{eyebrow:"PART FOUR",heading:"Satisfaction With Life Scale",
+        intro:"A five-item scale developed by Ed Diener and colleagues in 1985, still among the most widely used well-being measures in research. Rate how much you agree with each statement — there are no right answers.",
+        scaleLabel:"1 = Strongly disagree · 7 = Strongly agree", button:"See my score",
+        disclaimer:"This is a research instrument for self-reflection, not a clinical or diagnostic tool. If you're struggling, consider talking to a professional or someone you trust.",
+        resultPrefix:"Your score:", retake:"Retake", incomplete:"Answer all five statements to see your score.",
+        items:{q1:"In most ways, my life is close to my ideal.", q2:"The conditions of my life are excellent.", q3:"I am satisfied with my life.", q4:"So far, I have gotten the important things I want in life.", q5:"If I could live my life over, I would change almost nothing."},
+        bands:{b1:"Extremely satisfied", b2:"Satisfied", b3:"Slightly satisfied", b4:"Neutral", b5:"Slightly dissatisfied", b6:"Dissatisfied", b7:"Extremely dissatisfied"}
+      },
+      resources:{eyebrow:"PART FIVE",heading:"Researchers, books, and sources",
+        intro:"The World Happiness Report ranks countries by life evaluation — the Cantril Ladder — not moment-to-moment emotion. Its 2026 top ten:",
+        whrSource:"World Happiness Report 2026 — Gallup, Oxford Wellbeing Research Centre & UN Sustainable Development Solutions Network. [WHR26]",
+        researchersHeading:"Researchers to know", booksHeading:"Books for general readers",
+        studiesHeading:"Key studies cited on this page", journalsHeading:"Journals & organizations"},
+      researchers:{
+        seligman:{desc:"Founder of positive psychology; PERMA model"},
+        diener:{desc:"Pioneered subjective well-being measurement; the Satisfaction With Life Scale"},
+        lyubomirsky:{desc:"Research on intentional activity and sustainable happiness"},
+        fredrickson:{desc:"Broaden-and-build theory of positive emotions"},
+        csikszentmihalyi:{desc:"Identified and named the flow state"},
+        kahneman:{desc:"Behavioral economics; the experiencing vs. remembering self; income plateau research"},
+        waldinger:{desc:"Current director, Harvard Study of Adult Development"},
+        deci_ryan:{desc:"Self-determination theory: autonomy, competence, relatedness"},
+        killingsworth:{desc:"Real-time well-being data; the 2021 and 2023 income studies"}
+      },
+      journals:{
+        jhs:{desc:"Peer-reviewed research on well-being"},
+        jpp:{desc:"Applied research in positive interventions"},
+        whr:{desc:"Annual global rankings and analysis"},
+        ggsc:{desc:"Public-facing research and practical resources"}
+      },
+      footer:{note:"Built as an educational overview. Not a substitute for professional mental health care."}
+    },
+
+    es: {
+      nav:{science:"Ciencia",practices:"Prácticas",myths:"Mitos y Términos",quiz:"Autoevaluación",resources:"Recursos"},
+      hero:{
+        title:"La ciencia de la felicidad",
+        sub:"Un recorrido fundamentado en investigación sobre lo que realmente influye en el bienestar: desde la teoría del punto de ajuste hasta las intervenciones respaldadas por evidencia.",
+        meta:"Campo establecido en 1998 · Discurso de Seligman ante la APA",
+        stat1:"Teorías y hallazgos", stat2:"Prácticas con evidencia", stat3:"Herramientas interactivas", stat4:"Estudios citados",
+        cta1:"Explorar la investigación", cta2:"Hacer la autoevaluación"
+      },
+      science:{eyebrow:"PARTE UNO",heading:"Una cronología de la ciencia",
+        intro:"La psicología positiva surgió como campo propio en 1998, cuando Martin Seligman, entonces presidente de la Asociación Estadounidense de Psicología, pidió investigar qué hace que la vida valga la pena vivir, no solo qué la hace ir mal. Los doce hallazgos siguientes muestran cómo el campo se construyó, se puso a prueba y, en ocasiones, se corrigió a sí mismo."},
+      theories:{
+        harvard:{title:"El predictor más fuerte: las relaciones", body:"En su novena década, el Estudio de Harvard sobre el Desarrollo Adulto ha seguido a las mismas personas desde 1938. Su hallazgo más consistente: la calidad de las relaciones cercanas predice la salud y la felicidad a largo plazo mejor que la riqueza, la fama o la clase social."},
+        treadmill:{title:"La cinta de correr hedónica", body:"Los seres humanos se adaptan rápidamente a los cambios positivos y negativos, volviendo a un nivel de bienestar relativamente estable. Brickman y Campbell acuñaron el término en 1971; un famoso estudio de 1978 encontró que los ganadores de lotería no eran, meses después, más felices que un grupo de comparación."},
+        easterlin:{title:"La paradoja de Easterlin", body:"Dentro de un mismo país, las personas más ricas reportan más felicidad que las más pobres en un momento dado. Sin embargo, a medida que el ingreso nacional aumentó durante décadas tras la Segunda Guerra Mundial, la felicidad promedio en muchos países apenas cambió, lo que sugiere que el ingreso relativo y la adaptación importan tanto como la riqueza absoluta."},
+        sdt:{title:"Teoría de la autodeterminación", body:"Edward Deci y Richard Ryan propusieron que el bienestar depende de satisfacer tres necesidades psicológicas básicas: autonomía, competencia y relación, sin importar la cultura o las circunstancias."},
+        twoselves:{title:"Dos yos, dos medidas", body:"Daniel Kahneman distinguió el yo que experimenta, que vive cada momento, del yo que recuerda, que evalúa todo un episodio por su punto máximo y su final. Los dos rara vez coinciden, por lo que el recuerdo de un evento puede diferir mucho de cómo se sintió vivirlo."},
+        broadenbuild:{title:"Teoría de ampliar y construir", body:"Barbara Fredrickson propuso que las emociones positivas amplían momentáneamente la atención y la conducta, construyendo con el tiempo recursos psicológicos, sociales y físicos duraderos. Una popular proporción de positividad de 3 a 1 derivada de este trabajo fue luego cuestionada por motivos metodológicos."},
+        badstronger:{title:"Lo malo pesa más que lo bueno", body:"Una amplia revisión encontró que los eventos, emociones y comentarios negativos afectan a las personas de forma más intensa que los positivos de igual magnitud: un sesgo de negatividad que ayuda a explicar por qué construir bienestar requiere un esfuerzo deliberado y repetido."},
+        sustainablepie:{title:"El pastel de la felicidad sostenible", body:"Una estimación muy citada atribuye cerca del 50% de la varianza en el bienestar a la genética, el 10% a las circunstancias de vida y el 40% a la actividad intencional. Las cifras describen varianza entre poblaciones, no una fórmula para una persona, y el modelo ha recibido críticas por exagerar su precisión."},
+        plateau2010:{title:"El primer techo del ingreso", body:"Daniel Kahneman y Angus Deaton descubrieron que la evaluación de la vida aumenta de forma constante con el ingreso, pero el bienestar emocional del día a día deja de mejorar más allá de unos 75,000 dólares al año: una de las cifras más citadas en la ciencia de la felicidad."},
+        perma:{title:"El modelo PERMA", body:"El marco de Martin Seligman identifica cinco pilares medibles del florecimiento: emoción positiva, compromiso, relaciones, sentido y logro. A diferencia de los modelos de un solo factor, PERMA trata el bienestar como un constructo con componentes independientes y no intercambiables."},
+        plateau2021:{title:"El techo puesto en duda", body:"Usando reportes en tiempo real desde el teléfono en lugar de calificaciones recordadas, Matthew Killingsworth encontró que el bienestar experimentado seguía aumentando con el ingreso mucho más allá de los 75,000 dólares, sin techo a la vista, lo que contradecía directamente el hallazgo de 2010."},
+        plateau2023:{title:"El conflicto resuelto", body:"Kahneman y Killingsworth realizaron una colaboración adversarial para poner a prueba ambos hallazgos con los mismos datos. Para cerca del 80% de las personas, el bienestar sigue aumentando con el ingreso indefinidamente. Para el quinto menos feliz, aumenta solo hasta unos 100,000 dólares y luego se estanca."}
+      },
+      practices:{eyebrow:"PARTE DOS",heading:"Intervenciones con evidencia detrás",
+        intro:"A diferencia de los consejos populares, estas prácticas se han probado en estudios controlados. Los tamaños del efecto varían —y la replicación en este campo, como en la mayor parte de la psicología, es desigual— pero cada una se ha observado repetidamente en muestras independientes. Cada tarjeta tiene algo para probar.",
+        tryIt:"Probarlo", close:"Cerrar"},
+      practiceItems:{
+        gratitude:{title:"Diario de gratitud", body:"Las personas que registraron semanalmente motivos de gratitud reportaron mayor satisfacción con la vida y menos molestias físicas que quienes anotaban contratiempos o eventos neutros."},
+        kindness:{title:"Actos de bondad", body:"Realizar cinco actos de bondad en un solo día produjo mayores aumentos en el bienestar que repartir esos mismos actos a lo largo de una semana: tanto la variedad como la concentración importan."},
+        savoring:{title:"Saborear", body:"Detenerse deliberadamente a notar y prolongar una experiencia positiva —una comida, una vista, un cumplido— fortalece la huella emocional que deja."},
+        flow:{title:"Flujo (Flow)", body:"Cuando un desafío coincide de cerca con la habilidad, la atención se estrecha y la autoconciencia se desvanece en un estado de absorción profunda e intrínsecamente gratificante."},
+        mindfulness:{title:"Práctica de atención plena", body:"Los metaanálisis de intervenciones basadas en atención plena muestran mejoras pequeñas a moderadas, pero consistentes, en el bienestar y reducciones en la ansiedad y la rumiación."},
+        relationships:{title:"Invertir en las relaciones", body:"El tiempo y la atención dirigidos a relaciones cercanas es una de las pocas inversiones en el bienestar que sigue dando frutos en lugar de desvanecerse con la adaptación."},
+        exercise:{title:"Actividad física", body:"El ejercicio moderado y regular se asocia con una reducción significativa de los síntomas depresivos, con efectos comparables a los de algunas intervenciones psicoterapéuticas en revisiones metaanalíticas."}
+      },
+      gratitudeWidget:{
+        prompt:"¿Cuáles son tres cosas por las que estás agradecido/a hoy?", ph1:"Primera…", ph2:"Segunda…", ph3:"Tercera…", button:"Reflexionar",
+        responses:["Notar lo bueno es en sí una habilidad entrenable: acabas de practicarla.","Momentos pequeños y específicos como estos son justo lo que registraban los participantes de los estudios.","Bien anotado. La gratitud rinde más cuando es específica, como lo que escribiste."],
+        emptyWarning:"Intenta nombrar al menos una cosa antes de reflexionar."
+      },
+      kindnessWidget:{button:"Nueva idea", heading:"Una idea para hoy",
+        ideas:["Envía un cumplido específico y genuino a alguien a quien no agradeces con frecuencia.","Cubre un pequeño gasto de alguien —un café, un peaje, una cuenta compartida— sin mencionarlo.","Ofrece a un desconocido tu atención completa y sin distracciones durante una conversación.","Escribe una breve nota de agradecimiento a alguien cuya ayuda nunca reconociste del todo.","Ofrécete a quitarle una tarea a alguien esta semana, sin condiciones.","Presenta a dos personas que podrían ayudarse genuinamente."]},
+      savoringWidget:{button:"Nuevo estímulo", heading:"Un estímulo para saborear",
+        prompts:["Recuerda un momento de esta semana que casi dejaste pasar. ¿Qué lo hizo bueno?","Nombra algo que puedas ver, oír y sentir ahora mismo que aprecies.","Piensa en un pequeño placer que tendrás mañana. Planea notarlo por completo.","¿Qué es algo de hoy que querrías recordar dentro de un año?","¿Quién mejoró tu semana, aunque fuera brevemente? ¿Qué hizo exactamente?"]},
+      relationshipsWidget:{button:"Nuevo estímulo", heading:"Un estímulo de conexión",
+        prompts:["¿A quién no le has escrito en un tiempo que se alegraría de saber de ti?","¿Qué aprecias de alguien cercano que nunca has dicho en voz alta?","¿A quién podrías hacerle hoy una pregunta real, no un “¿cómo estás?”, sino algo específico?","¿Hay una relación que has dejado en piloto automático? ¿Cómo sería reinvertir en ella?","¿Quién estuvo presente para ti recientemente de una forma que vale la pena reconocer?"]},
+      breathingWidget:{heading:"Respiración cuadrada", instructions:"Sigue el círculo: inhala mientras crece, sostén, exhala mientras se encoge, sostén.", start:"Iniciar", stop:"Detener",
+        phaseInhale:"Inhala", phaseHold:"Sostén", phaseExhale:"Exhala"},
+      exerciseWidget:{heading:"Dos minutos en movimiento", instructions:"Ponte de pie. Inicia el temporizador. Muévete como quieras hasta que termine.",
+        start:"Iniciar", pause:"Pausar", reset:"Reiniciar", done:"Bien hecho. Eso es una dosis real, aunque pequeña, de lo que mide la investigación."},
+      flowZone:{heading:"Encuentra tu zona", instructions:"Haz clic en la cuadrícula donde el nivel de desafío de hoy se encuentra con tu nivel de habilidad.",
+        axisChallenge:"Desafío →", axisSkill:"Habilidad →", tapHint:"Haz clic o toca en cualquier parte de la cuadrícula.",
+        zones:{
+          flow:{label:"Flujo", desc:"El desafío y la habilidad son altos y están muy equilibrados: una absorción profunda que se siente sin esfuerzo."},
+          arousal:{label:"Activación", desc:"El desafío va un paso por delante de la habilidad: energizante, pero con un ligero filo de tensión."},
+          control:{label:"Control", desc:"La habilidad va un paso por delante del desafío: seguro y capaz, sin mucha tensión."},
+          relaxation:{label:"Relajación", desc:"La habilidad es alta y el desafío bajo: agradable y fácil, pero poco estimulante."},
+          boredom:{label:"Aburrimiento", desc:"El desafío y la habilidad son bajos, y la habilidad supera lo que se pide: subestimulación."},
+          apathy:{label:"Apatía", desc:"El desafío y la habilidad son bajos: el estado menos comprometido, vale la pena cambiar algo."},
+          worry:{label:"Preocupación", desc:"El desafío va un paso por delante de la habilidad desde una base baja: incertidumbre y algo de ansiedad."},
+          anxiety:{label:"Ansiedad", desc:"El desafío está muy por delante de la habilidad: abrumador, con poca sensación de control."}
+        }},
+      permaWidget:{eyebrow:"PRUÉBALO", heading:"El perfil PERMA",
+        intro:"Califícate en cada uno de los cinco pilares de Seligman. El pentágono se redibuja mientras mueves los controles: no hay una puntuación de “aprobado”, solo una forma.",
+        pillars:{P:"Emoción positiva", E:"Compromiso", R:"Relaciones", M:"Sentido", A:"Logro"},
+        scoreLabel:"Puntuación de florecimiento", bandLow:"Con espacio para crecer", bandMid:"Estable", bandHigh:"Floreciente"},
+      incomeChart:{eyebrow:"PRUÉBALO", heading:"Ingreso y bienestar, de tres formas",
+        intro:"La misma pregunta, puesta a prueba tres veces en trece años. Alterna entre los estudios para ver a la ciencia corregirse a sí misma en tiempo real.",
+        toggle2010:"2010 — El techo", toggle2021:"2021 — En duda", toggle2023:"2023 — Resuelto",
+        caption2010:"La evaluación de la vida aumentó con el ingreso, pero el bienestar emocional del día a día dejó de mejorar más allá de unos 75,000 dólares al año.",
+        caption2021:"Los reportes en tiempo real encontraron que el bienestar seguía subiendo mucho más allá de los 75,000 dólares, sin techo a la vista.",
+        caption2023:"Para cerca del 80% de las personas, el bienestar sigue aumentando con el ingreso. Para el quinto menos feliz, se estabiliza alrededor de los 100,000 dólares.",
+        legendMajority:"Mayoría feliz (~80%)", legendMinority:"Quinto menos feliz", legendSingle:"Bienestar reportado",
+        yLow:"Menor", yHigh:"Mayor", xLabel:"Ingreso del hogar (miles de USD)",
+        note:"Las curvas son ilustraciones simplificadas del patrón reportado por cada estudio, no los datos originales graficados."},
+      myths:{eyebrow:"PARTE TRES", heading:"Mitos, hechos y términos que vale la pena conocer",
+        intro:"Adivina antes de leer la explicación: la ciencia de la felicidad está llena de afirmaciones que suenan obviamente ciertas y resultan ser más complicadas.",
+        trueBtn:"Verdadero", falseBtn:"Falso", verdictMyth:"Mito", verdictFact:"Hecho", verdictComplicated:"Es complicado",
+        scorePrefix:"Has abierto", scoreSuffix:"de 6"},
+      glossary:{eyebrow:"GLOSARIO", heading:"Términos clave, volteados", intro:"Haz clic en una tarjeta para ver la definición."},
+      quiz:{eyebrow:"PARTE CUATRO",heading:"Escala de Satisfacción con la Vida",
+        intro:"Una escala de cinco elementos desarrollada por Ed Diener y colegas en 1985, todavía una de las medidas de bienestar más usadas en investigación. Indica cuánto estás de acuerdo con cada afirmación: no hay respuestas correctas.",
+        scaleLabel:"1 = Totalmente en desacuerdo · 7 = Totalmente de acuerdo", button:"Ver mi puntuación",
+        disclaimer:"Este es un instrumento de investigación para la reflexión personal, no una herramienta clínica ni diagnóstica. Si lo estás pasando mal, considera hablar con un profesional o alguien de confianza.",
+        resultPrefix:"Tu puntuación:", retake:"Repetir", incomplete:"Responde las cinco afirmaciones para ver tu puntuación.",
+        items:{q1:"En la mayoría de los aspectos, mi vida se acerca a mi ideal.", q2:"Las condiciones de mi vida son excelentes.", q3:"Estoy satisfecho/a con mi vida.", q4:"Hasta ahora he conseguido las cosas importantes que quiero en la vida.", q5:"Si pudiera vivir mi vida de nuevo, no cambiaría casi nada."},
+        bands:{b1:"Extremadamente satisfecho/a", b2:"Satisfecho/a", b3:"Ligeramente satisfecho/a", b4:"Neutral", b5:"Ligeramente insatisfecho/a", b6:"Insatisfecho/a", b7:"Extremadamente insatisfecho/a"}
+      },
+      resources:{eyebrow:"PARTE CINCO",heading:"Investigadores, libros y fuentes",
+        intro:"El Informe Mundial de la Felicidad clasifica a los países por evaluación de vida —la Escalera de Cantril—, no por emoción momento a momento. Su top diez de 2026:",
+        whrSource:"Informe Mundial de la Felicidad 2026 — Gallup, Oxford Wellbeing Research Centre y la Red de Soluciones para el Desarrollo Sostenible de la ONU. [WHR26]",
+        researchersHeading:"Investigadores clave", booksHeading:"Libros para el público general",
+        studiesHeading:"Estudios clave citados en esta página", journalsHeading:"Revistas y organizaciones"},
+      researchers:{
+        seligman:{desc:"Fundador de la psicología positiva; modelo PERMA"},
+        diener:{desc:"Pionero en la medición del bienestar subjetivo; la Escala de Satisfacción con la Vida"},
+        lyubomirsky:{desc:"Investigación sobre actividad intencional y felicidad sostenible"},
+        fredrickson:{desc:"Teoría de ampliar y construir de las emociones positivas"},
+        csikszentmihalyi:{desc:"Identificó y nombró el estado de flujo"},
+        kahneman:{desc:"Economía conductual; el yo que experimenta frente al yo que recuerda; investigación sobre el techo del ingreso"},
+        waldinger:{desc:"Director actual del Estudio de Harvard sobre el Desarrollo Adulto"},
+        deci_ryan:{desc:"Teoría de la autodeterminación: autonomía, competencia, relación"},
+        killingsworth:{desc:"Datos de bienestar en tiempo real; los estudios de ingreso de 2021 y 2023"}
+      },
+      journals:{
+        jhs:{desc:"Investigación revisada por pares sobre el bienestar"},
+        jpp:{desc:"Investigación aplicada en intervenciones positivas"},
+        whr:{desc:"Clasificaciones y análisis globales anuales"},
+        ggsc:{desc:"Investigación y recursos prácticos para el público"}
+      },
+      footer:{note:"Elaborado como resumen educativo. No sustituye la atención profesional de salud mental."}
+    },
+
+    pt: {
+      nav:{science:"Ciência",practices:"Práticas",myths:"Mitos e Termos",quiz:"Autoavaliação",resources:"Recursos"},
+      hero:{
+        title:"A ciência da felicidade",
+        sub:"Um panorama fundamentado em pesquisa sobre o que realmente influencia o bem-estar — da teoria do ponto de ajuste às intervenções com evidências por trás.",
+        meta:"Campo estabelecido em 1998 · Discurso de Seligman à APA",
+        stat1:"Teorias e descobertas", stat2:"Práticas com evidências", stat3:"Ferramentas interativas", stat4:"Estudos citados",
+        cta1:"Explorar a pesquisa", cta2:"Fazer a autoavaliação"
+      },
+      science:{eyebrow:"PARTE UM",heading:"Uma linha do tempo da ciência",
+        intro:"A psicologia positiva surgiu como campo próprio em 1998, quando Martin Seligman, então presidente da Associação Americana de Psicologia, pediu pesquisas sobre o que torna a vida digna de ser vivida — não apenas o que a faz dar errado. As doze descobertas abaixo mostram como o campo se construiu, foi testado e, por vezes, se autocorrigiu."},
+      theories:{
+        harvard:{title:"O preditor mais forte: os relacionamentos", body:"Em sua nona década, o Estudo Harvard sobre o Desenvolvimento Adulto acompanha as mesmas pessoas desde 1938. Sua descoberta mais consistente: a qualidade dos relacionamentos próximos prevê saúde e felicidade a longo prazo melhor do que riqueza, fama ou classe social."},
+        treadmill:{title:"A esteira hedônica", body:"Os seres humanos se adaptam rapidamente a mudanças positivas e negativas, retornando a um nível de bem-estar relativamente estável. Brickman e Campbell cunharam o termo em 1971; um famoso estudo de 1978 constatou que ganhadores de loteria não estavam, meses depois, mais felizes do que um grupo de comparação."},
+        easterlin:{title:"O paradoxo de Easterlin", body:"Dentro de um mesmo país, pessoas mais ricas relatam mais felicidade do que as mais pobres em um dado momento. No entanto, à medida que a renda nacional cresceu por décadas após a Segunda Guerra Mundial, a felicidade média em muitos países quase não mudou — sugerindo que a renda relativa e a adaptação importam tanto quanto a riqueza absoluta."},
+        sdt:{title:"Teoria da autodeterminação", body:"Edward Deci e Richard Ryan propuseram que o bem-estar depende de satisfazer três necessidades psicológicas básicas: autonomia, competência e vínculo — independentemente da cultura ou das circunstâncias."},
+        twoselves:{title:"Dois eus, duas medidas", body:"Daniel Kahneman distinguiu o eu que experimenta, que vive cada momento, do eu que recorda, que avalia todo um episódio pelo seu pico e pelo seu final. Os dois raramente concordam, por isso a lembrança de um evento pode divergir muito de como foi vivenciá-lo."},
+        broadenbuild:{title:"Teoria ampliar-e-construir", body:"Barbara Fredrickson propôs que emoções positivas ampliam momentaneamente a atenção e o comportamento, construindo ao longo do tempo recursos psicológicos, sociais e físicos duradouros. Uma popular proporção de positividade de 3 para 1 derivada desse trabalho foi posteriormente contestada por motivos metodológicos."},
+        badstronger:{title:"O ruim pesa mais que o bom", body:"Uma ampla revisão constatou que eventos, emoções e feedbacks negativos afetam as pessoas de forma mais intensa do que os positivos de igual magnitude — um viés de negatividade que ajuda a explicar por que construir bem-estar exige esforço deliberado e repetido."},
+        sustainablepie:{title:"A pizza da felicidade sustentável", body:"Uma estimativa amplamente citada atribui cerca de 50% da variância no bem-estar à genética, 10% às circunstâncias de vida e 40% à atividade intencional. Os números descrevem variância entre populações, não uma fórmula para uma pessoa, e o modelo tem recebido críticas por exagerar sua precisão."},
+        plateau2010:{title:"O primeiro teto da renda", body:"Daniel Kahneman e Angus Deaton descobriram que a avaliação da vida aumenta constantemente com a renda, mas o bem-estar emocional do dia a dia para de melhorar além de cerca de 75 mil dólares por ano — uma das cifras mais citadas na ciência da felicidade."},
+        perma:{title:"O modelo PERMA", body:"O modelo de Martin Seligman identifica cinco pilares mensuráveis do florescimento: emoção positiva, engajamento, relacionamentos, significado e realização. Ao contrário dos modelos de fator único, o PERMA trata o bem-estar como um construto com componentes independentes e não intercambiáveis."},
+        plateau2021:{title:"O teto posto em dúvida", body:"Usando relatos em tempo real pelo celular em vez de avaliações lembradas, Matthew Killingsworth descobriu que o bem-estar vivenciado continuava aumentando com a renda bem além dos 75 mil dólares, sem teto à vista — contradizendo diretamente a descoberta de 2010."},
+        plateau2023:{title:"O conflito resolvido", body:"Kahneman e Killingsworth realizaram uma colaboração adversarial para testar as duas descobertas com os mesmos dados. Para cerca de 80% das pessoas, o bem-estar continua aumentando com a renda indefinidamente. Para o quinto menos feliz, ele aumenta apenas até cerca de 100 mil dólares e depois estagna."}
+      },
+      practices:{eyebrow:"PARTE DOIS",heading:"Intervenções com evidências por trás",
+        intro:"Ao contrário dos conselhos populares, essas práticas foram testadas em estudos controlados. Os tamanhos de efeito variam — e a replicação nesse campo, como na maior parte da psicologia, é desigual — mas cada uma foi observada repetidamente em amostras independentes. Cada cartão abaixo tem algo para experimentar.",
+        tryIt:"Experimentar", close:"Fechar"},
+      practiceItems:{
+        gratitude:{title:"Diário de gratidão", body:"Pessoas que registraram semanalmente motivos de gratidão relataram maior satisfação com a vida e menos queixas físicas do que aquelas que anotavam aborrecimentos ou eventos neutros."},
+        kindness:{title:"Atos de gentileza", body:"Realizar cinco atos de gentileza em um único dia produziu ganhos maiores em bem-estar do que distribuir os mesmos atos ao longo de uma semana — tanto a variedade quanto a concentração importam."},
+        savoring:{title:"Saborear", body:"Desacelerar deliberadamente para notar e prolongar uma experiência positiva — uma refeição, uma vista, um elogio — fortalece o traço emocional que ela deixa."},
+        flow:{title:"Fluxo (Flow)", body:"Quando um desafio corresponde de perto à habilidade, a atenção se estreita e a autoconsciência se dissolve em um estado de absorção profunda e intrinsecamente gratificante."},
+        mindfulness:{title:"Prática de atenção plena", body:"Metanálises de intervenções baseadas em atenção plena mostram melhorias pequenas a moderadas, porém consistentes, no bem-estar e reduções na ansiedade e na ruminação."},
+        relationships:{title:"Investir nos relacionamentos", body:"Tempo e atenção dedicados a relacionamentos próximos são um dos poucos investimentos no bem-estar que continuam rendendo, em vez de desaparecer com a adaptação."},
+        exercise:{title:"Atividade física", body:"Exercícios moderados e regulares estão associados a uma redução significativa dos sintomas depressivos, com efeitos comparáveis aos de algumas intervenções psicoterapêuticas em revisões metanalíticas."}
+      },
+      gratitudeWidget:{
+        prompt:"Quais são três coisas pelas quais você é grato/a hoje?", ph1:"Primeira…", ph2:"Segunda…", ph3:"Terceira…", button:"Refletir",
+        responses:["Perceber o que é bom já é, em si, uma habilidade treinável — você acabou de praticá-la.","Momentos pequenos e específicos como esses são exatamente o que os participantes dos estudos registravam.","Bem observado. A gratidão rende mais quando é específica, como o que você escreveu."],
+        emptyWarning:"Tente nomear pelo menos uma coisa antes de refletir."
+      },
+      kindnessWidget:{button:"Nova ideia", heading:"Uma ideia para hoje",
+        ideas:["Envie um elogio específico e genuíno a alguém que você raramente agradece.","Cubra um pequeno custo de alguém — um café, um pedágio, uma conta dividida — sem mencionar.","Dê a um desconhecido sua atenção total e sem distrações durante uma conversa.","Escreva um bilhete curto de agradecimento a alguém cuja ajuda você nunca reconheceu de verdade.","Ofereça-se para tirar uma tarefa das mãos de alguém esta semana, sem condições.","Apresente duas pessoas que poderiam genuinamente se ajudar."]},
+      savoringWidget:{button:"Novo estímulo", heading:"Um estímulo para saborear",
+        prompts:["Lembre-se de um momento desta semana que quase passou despercebido. O que o tornou bom?","Nomeie algo que você pode ver, ouvir e sentir agora que você aprecia.","Pense em um pequeno prazer que você terá amanhã. Planeje perceber tudo dele.","Qual é uma coisa de hoje que você gostaria de lembrar daqui a um ano?","Quem melhorou sua semana, mesmo que brevemente? O que essa pessoa fez exatamente?"]},
+      relationshipsWidget:{button:"Novo estímulo", heading:"Um estímulo de conexão",
+        prompts:["Com quem você não fala há um tempo que ficaria feliz em ter notícias suas?","O que você aprecia em alguém próximo que nunca disse em voz alta?","A quem você poderia fazer hoje uma pergunta de verdade — não “como você está”, mas algo específico?","Existe um relacionamento que você tem deixado no piloto automático? Como seria reinvestir nele?","Quem esteve presente por você recentemente de uma forma que vale a pena reconhecer?"]},
+      breathingWidget:{heading:"Respiração quadrada", instructions:"Siga o círculo: inspire enquanto ele cresce, segure, expire enquanto ele encolhe, segure.", start:"Iniciar", stop:"Parar",
+        phaseInhale:"Inspire", phaseHold:"Segure", phaseExhale:"Expire"},
+      exerciseWidget:{heading:"Dois minutos em movimento", instructions:"Levante-se. Inicie o cronômetro. Mova-se como quiser até o fim.",
+        start:"Iniciar", pause:"Pausar", reset:"Reiniciar", done:"Muito bem. Isso é uma dose real, ainda que pequena, do que a pesquisa mediu."},
+      flowZone:{heading:"Encontre sua zona", instructions:"Clique na grade onde o nível de desafio de hoje encontra seu nível de habilidade.",
+        axisChallenge:"Desafio →", axisSkill:"Habilidade →", tapHint:"Clique ou toque em qualquer lugar da grade.",
+        zones:{
+          flow:{label:"Fluxo", desc:"Desafio e habilidade são altos e bem equilibrados — uma absorção profunda que parece não exigir esforço."},
+          arousal:{label:"Ativação", desc:"O desafio está um passo à frente da habilidade — energizante, mas com um leve fio de tensão."},
+          control:{label:"Controle", desc:"A habilidade está um passo à frente do desafio — confiante e capaz, sem muita tensão."},
+          relaxation:{label:"Relaxamento", desc:"A habilidade é alta e o desafio é baixo — fácil e agradável, mas pouco estimulante."},
+          boredom:{label:"Tédio", desc:"Desafio e habilidade são baixos, e a habilidade supera o que é exigido — subestimulação."},
+          apathy:{label:"Apatia", desc:"Desafio e habilidade são baixos — o estado menos engajado, vale a pena mudar algo."},
+          worry:{label:"Preocupação", desc:"O desafio está um passo à frente da habilidade a partir de uma base baixa — incerteza e um pouco de ansiedade."},
+          anxiety:{label:"Ansiedade", desc:"O desafio está muito à frente da habilidade — sobrecarregante, com pouca sensação de controle."}
+        }},
+      permaWidget:{eyebrow:"EXPERIMENTE", heading:"O perfil PERMA",
+        intro:"Avalie-se em cada um dos cinco pilares de Seligman. O pentágono se redesenha conforme você move os controles — não há uma pontuação de “aprovado”, só uma forma.",
+        pillars:{P:"Emoção positiva", E:"Engajamento", R:"Relacionamentos", M:"Significado", A:"Realização"},
+        scoreLabel:"Pontuação de florescimento", bandLow:"Espaço para crescer", bandMid:"Estável", bandHigh:"Florescente"},
+      incomeChart:{eyebrow:"EXPERIMENTE", heading:"Renda e bem-estar, de três formas",
+        intro:"A mesma pergunta, testada três vezes em treze anos. Alterne entre os estudos para ver a ciência se autocorrigir em tempo real.",
+        toggle2010:"2010 — O teto", toggle2021:"2021 — Em dúvida", toggle2023:"2023 — Resolvido",
+        caption2010:"A avaliação da vida aumentou com a renda, mas o bem-estar emocional do dia a dia parou de melhorar além de cerca de 75 mil dólares por ano.",
+        caption2021:"Relatos em tempo real mostraram o bem-estar subindo bem além dos 75 mil dólares, sem teto à vista.",
+        caption2023:"Para cerca de 80% das pessoas, o bem-estar continua aumentando com a renda. Para o quinto menos feliz, ele se estabiliza por volta de 100 mil dólares.",
+        legendMajority:"Maioria feliz (~80%)", legendMinority:"Quinto menos feliz", legendSingle:"Bem-estar relatado",
+        yLow:"Menor", yHigh:"Maior", xLabel:"Renda familiar (milhares de USD)",
+        note:"As curvas são ilustrações simplificadas do padrão relatado por cada estudo, não os dados originais plotados."},
+      myths:{eyebrow:"PARTE TRÊS", heading:"Mitos, fatos e termos que vale a pena conhecer",
+        intro:"Arrisque um palpite antes de ler a explicação — a ciência da felicidade está cheia de afirmações que soam obviamente verdadeiras e acabam sendo mais complicadas.",
+        trueBtn:"Verdadeiro", falseBtn:"Falso", verdictMyth:"Mito", verdictFact:"Fato", verdictComplicated:"É complicado",
+        scorePrefix:"Você abriu", scoreSuffix:"de 6"},
+      glossary:{eyebrow:"GLOSSÁRIO", heading:"Termos-chave, virados", intro:"Clique em um cartão para ver a definição."},
+      quiz:{eyebrow:"PARTE QUATRO",heading:"Escala de Satisfação com a Vida",
+        intro:"Uma escala de cinco itens desenvolvida por Ed Diener e colegas em 1985, ainda uma das medidas de bem-estar mais usadas em pesquisa. Indique o quanto você concorda com cada afirmação — não há respostas certas.",
+        scaleLabel:"1 = Discordo totalmente · 7 = Concordo totalmente", button:"Ver minha pontuação",
+        disclaimer:"Este é um instrumento de pesquisa para autorreflexão, não uma ferramenta clínica ou diagnóstica. Se você está passando por dificuldades, considere conversar com um profissional ou alguém de confiança.",
+        resultPrefix:"Sua pontuação:", retake:"Refazer", incomplete:"Responda às cinco afirmações para ver sua pontuação.",
+        items:{q1:"Na maioria dos aspectos, minha vida está próxima do meu ideal.", q2:"As condições da minha vida são excelentes.", q3:"Estou satisfeito/a com minha vida.", q4:"Até agora, consegui as coisas importantes que quero na vida.", q5:"Se pudesse viver minha vida novamente, eu não mudaria quase nada."},
+        bands:{b1:"Extremamente satisfeito/a", b2:"Satisfeito/a", b3:"Levemente satisfeito/a", b4:"Neutro", b5:"Levemente insatisfeito/a", b6:"Insatisfeito/a", b7:"Extremamente insatisfeito/a"}
+      },
+      resources:{eyebrow:"PARTE CINCO",heading:"Pesquisadores, livros e fontes",
+        intro:"O Relatório Mundial da Felicidade classifica países por avaliação de vida — a Escada de Cantril —, não por emoção momento a momento. Seu top dez de 2026:",
+        whrSource:"Relatório Mundial da Felicidade 2026 — Gallup, Oxford Wellbeing Research Centre e a Rede de Soluções para o Desenvolvimento Sustentável da ONU. [WHR26]",
+        researchersHeading:"Pesquisadores para conhecer", booksHeading:"Livros para o público geral",
+        studiesHeading:"Estudos-chave citados nesta página", journalsHeading:"Revistas e organizações"},
+      researchers:{
+        seligman:{desc:"Fundador da psicologia positiva; modelo PERMA"},
+        diener:{desc:"Pioneiro na medição do bem-estar subjetivo; a Escala de Satisfação com a Vida"},
+        lyubomirsky:{desc:"Pesquisa sobre atividade intencional e felicidade sustentável"},
+        fredrickson:{desc:"Teoria ampliar-e-construir das emoções positivas"},
+        csikszentmihalyi:{desc:"Identificou e nomeou o estado de fluxo"},
+        kahneman:{desc:"Economia comportamental; o eu que experimenta versus o eu que recorda; pesquisa sobre o teto da renda"},
+        waldinger:{desc:"Diretor atual do Estudo Harvard sobre o Desenvolvimento Adulto"},
+        deci_ryan:{desc:"Teoria da autodeterminação: autonomia, competência, vínculo"},
+        killingsworth:{desc:"Dados de bem-estar em tempo real; os estudos de renda de 2021 e 2023"}
+      },
+      journals:{
+        jhs:{desc:"Pesquisa revisada por pares sobre o bem-estar"},
+        jpp:{desc:"Pesquisa aplicada em intervenções positivas"},
+        whr:{desc:"Classificações e análises globais anuais"},
+        ggsc:{desc:"Pesquisa e recursos práticos para o público"}
+      },
+      footer:{note:"Elaborado como um panorama educacional. Não substitui cuidados profissionais de saúde mental."}
+    }
+  };
+
+var TIMELINE = [
+    {id:"harvard", year:"1938", key:"harvard", cites:["WAL"]},
+    {id:"treadmill", year:"1971", key:"treadmill", cites:["BRI71","LYK96","DIE06","BCJ78"]},
+    {id:"easterlin", year:"1974", key:"easterlin", cites:["EAS74"]},
+    {id:"sdt", year:"1985", key:"sdt", cites:["DEC85","DEC00"]},
+    {id:"twoselves", year:"1993", key:"twoselves", cites:["KFS93","KAH05"]},
+    {id:"broadenbuild", year:"2001", key:"broadenbuild", cites:["FRE01","BRO13"]},
+    {id:"badstronger", year:"2001", key:"badstronger", cites:["BAU01"]},
+    {id:"sustainablepie", year:"2005", key:"sustainablepie", cites:["LSS05"]},
+    {id:"plateau2010", year:"2010", key:"plateau2010", cites:["KAH10"]},
+    {id:"perma", year:"2011", key:"perma", cites:["SEL11"]},
+    {id:"plateau2021", year:"2021", key:"plateau2021", cites:["KIL21"]},
+    {id:"plateau2023", year:"2023", key:"plateau2023", cites:["KIL23"]}
+  ];
+
+var MYTHS = [
+    {id:"m1", verdict:"complicated", cites:["KIL23"],
+      en:{statement:"Beyond a certain income, more money does nothing for your happiness.", explain:"For most people, well-being keeps rising with income with no clear ceiling. Only for the least happy fifth does the benefit taper off, around $100,000 — and even then, it doesn't reverse."},
+      es:{statement:"Más allá de cierto ingreso, tener más dinero no hace nada por tu felicidad.", explain:"Para la mayoría de las personas, el bienestar sigue aumentando con el ingreso sin un techo claro. Solo para el quinto menos feliz el beneficio se reduce, alrededor de los 100,000 dólares, e incluso entonces no retrocede."},
+      pt:{statement:"Além de certa renda, mais dinheiro não faz nada pela sua felicidade.", explain:"Para a maioria das pessoas, o bem-estar continua aumentando com a renda sem um teto claro. Só para o quinto menos feliz o benefício diminui, por volta de 100 mil dólares — e mesmo assim não regride."}},
+    {id:"m2", verdict:"myth", cites:["BLA08"],
+      en:{statement:"People become less happy, on average, as they get older.", explain:"Many large studies find the opposite in later life: well-being often dips in midlife and rises again after — sometimes called a U-shaped curve — though the pattern varies by country and cohort, and shouldn't be treated as universal."},
+      es:{statement:"Las personas se vuelven, en promedio, menos felices a medida que envejecen.", explain:"Muchos estudios grandes encuentran lo contrario en la vida posterior: el bienestar suele bajar en la mediana edad y volver a subir después, a veces llamado una curva en forma de U, aunque el patrón varía según el país y la generación."},
+      pt:{statement:"As pessoas ficam, em média, menos felizes à medida que envelhecem.", explain:"Muitos estudos grandes encontram o oposto na vida posterior: o bem-estar costuma cair na meia-idade e subir novamente depois — às vezes chamado de curva em U —, embora o padrão varie por país e geração."}},
+    {id:"m3", verdict:"myth", cites:["BCJ78"],
+      en:{statement:"Winning the lottery makes people happier, long-term, than people who don't win.", explain:"The classic Brickman study found that months later, lottery winners were no happier than a comparison group, and took less pleasure in everyday activities — one of the most cited examples of hedonic adaptation."},
+      es:{statement:"Ganar la lotería hace que las personas sean más felices a largo plazo que quienes no ganan.", explain:"El estudio clásico de Brickman encontró que, meses después, los ganadores de lotería no eran más felices que un grupo de comparación, y disfrutaban menos de los placeres cotidianos: uno de los ejemplos más citados de adaptación hedónica."},
+      pt:{statement:"Ganhar na loteria torna as pessoas mais felizes, a longo prazo, do que quem não ganha.", explain:"O estudo clássico de Brickman constatou que, meses depois, os ganhadores da loteria não estavam mais felizes do que um grupo de comparação, e sentiam menos prazer em atividades cotidianas — um dos exemplos mais citados de adaptação hedônica."}},
+    {id:"m4", verdict:"myth", cites:["DUN11"],
+      en:{statement:"Money can't buy happiness.", explain:"Money buys reduced financial stress, autonomy, and options — all reliably linked to well-being. The nuance isn't whether money matters, but how much, for whom, and what it's spent on — experiences and time tend to pay off more than possessions."},
+      es:{statement:"El dinero no puede comprar la felicidad.", explain:"El dinero compra menos estrés financiero, más autonomía y más opciones, todo ello vinculado de forma fiable al bienestar. El matiz no es si el dinero importa, sino cuánto, para quién y en qué se gasta: las experiencias y el tiempo suelen rendir más que las posesiones."},
+      pt:{statement:"Dinheiro não compra felicidade.", explain:"Dinheiro compra menos estresse financeiro, mais autonomia e mais opções — tudo isso ligado de forma confiável ao bem-estar. A nuance não é se o dinheiro importa, mas quanto, para quem e no que é gasto: experiências e tempo costumam render mais do que posses."}},
+    {id:"m5", verdict:"myth", cites:["MAU11"],
+      en:{statement:"Chasing happiness directly is the best way to become happier.", explain:"Several studies suggest that valuing happiness too highly, or pursuing it directly, can backfire and increase loneliness and disappointment — well-being tends to arrive as a byproduct of engagement, purpose, and relationships more reliably than as a direct target."},
+      es:{statement:"Perseguir la felicidad directamente es la mejor manera de lograrla.", explain:"Varios estudios sugieren que valorar demasiado la felicidad, o perseguirla directamente, puede tener el efecto contrario y aumentar la soledad y la decepción. El bienestar suele llegar de forma más confiable como subproducto del compromiso, el propósito y las relaciones."},
+      pt:{statement:"Buscar a felicidade diretamente é a melhor forma de alcançá-la.", explain:"Vários estudos sugerem que valorizar demais a felicidade, ou persegui-la diretamente, pode ter o efeito contrário e aumentar a solidão e a decepção. O bem-estar tende a chegar de forma mais confiável como subproduto do engajamento, do propósito e dos relacionamentos."}},
+    {id:"m6", verdict:"fact", cites:["DEN98"],
+      en:{statement:"Extroverted people are, on average, happier than introverted people.", explain:"One of the more consistent findings in personality research — extraversion correlates with higher reported positive affect across many samples. But the effect is modest, and introverts can be just as satisfied with their lives overall."},
+      es:{statement:"Las personas extrovertidas son, en promedio, más felices que las introvertidas.", explain:"Es uno de los hallazgos más consistentes en la investigación de la personalidad: la extraversión se correlaciona con más emociones positivas reportadas en muchas muestras. Pero el efecto es moderado, y las personas introvertidas pueden estar igual de satisfechas con su vida."},
+      pt:{statement:"Pessoas extrovertidas são, em média, mais felizes que as introvertidas.", explain:"É uma das descobertas mais consistentes na pesquisa de personalidade: a extroversão se correlaciona com mais emoções positivas relatadas em muitas amostras. Mas o efeito é moderado, e pessoas introvertidas podem estar igualmente satisfeitas com a vida."}}
+  ];
+
+var GLOSSARY = [
+    {id:"swb", en:{term:"Subjective Well-Being (SWB)", def:"The umbrella term researchers use for how people evaluate their own lives — combining life satisfaction, the presence of positive emotion, and the relative absence of negative emotion."},
+      es:{term:"Bienestar subjetivo (SWB)", def:"El término general que usan los investigadores para cómo las personas evalúan su propia vida: combina la satisfacción con la vida, la presencia de emociones positivas y la relativa ausencia de emociones negativas."},
+      pt:{term:"Bem-estar subjetivo (SWB)", def:"O termo guarda-chuva usado por pesquisadores para como as pessoas avaliam a própria vida — combinando satisfação com a vida, presença de emoções positivas e ausência relativa de emoções negativas."}},
+    {id:"hedonic", en:{term:"Hedonic well-being", def:"Well-being defined by pleasure and the presence of positive feeling over negative feeling — the “feeling good” side of the ledger."},
+      es:{term:"Bienestar hedónico", def:"Bienestar definido por el placer y la presencia de sentimientos positivos sobre los negativos: el lado de “sentirse bien”."},
+      pt:{term:"Bem-estar hedônico", def:"Bem-estar definido pelo prazer e pela presença de sentimentos positivos sobre os negativos — o lado de “sentir-se bem”."}},
+    {id:"eudaimonic", en:{term:"Eudaimonic well-being", def:"Well-being defined by meaning, growth, and living in accordance with one's values — the “functioning well” side, traced to Aristotle's concept of eudaimonia."},
+      es:{term:"Bienestar eudaimónico", def:"Bienestar definido por el sentido, el crecimiento y vivir conforme a los propios valores: el lado de “funcionar bien”, que remonta al concepto aristotélico de eudaimonía."},
+      pt:{term:"Bem-estar eudaimônico", def:"Bem-estar definido por significado, crescimento e viver de acordo com os próprios valores — o lado de “funcionar bem”, que remonta ao conceito aristotélico de eudaimonia."}},
+    {id:"cantril", en:{term:"Cantril Ladder", def:"A survey measure that asks people to rate their life on a 0–10 ladder, from the worst possible life to the best possible life. It's the primary measure behind the World Happiness Report rankings."},
+      es:{term:"Escalera de Cantril", def:"Una medida de encuesta que pide a las personas calificar su vida en una escalera de 0 a 10, desde la peor vida posible hasta la mejor vida posible. Es la medida principal detrás del Informe Mundial de la Felicidad."},
+      pt:{term:"Escada de Cantril", def:"Uma medida de pesquisa que pede às pessoas para avaliar sua vida em uma escada de 0 a 10, da pior vida possível à melhor vida possível. É a medida principal por trás do Relatório Mundial da Felicidade."}},
+    {id:"adaptation", en:{term:"Adaptation level theory", def:"The idea that people evaluate new experiences relative to a personal baseline shaped by past experience — the psychological mechanism behind hedonic adaptation."},
+      es:{term:"Teoría del nivel de adaptación", def:"La idea de que las personas evalúan las experiencias nuevas en relación con una base personal formada por experiencias pasadas: el mecanismo psicológico detrás de la adaptación hedónica."},
+      pt:{term:"Teoria do nível de adaptação", def:"A ideia de que as pessoas avaliam novas experiências em relação a uma linha de base pessoal moldada por experiências passadas — o mecanismo psicológico por trás da adaptação hedônica."}},
+    {id:"comparison", en:{term:"Social comparison", def:"People judge their own circumstances partly by comparing themselves to others nearby, which is one reason relative income can matter as much as absolute income."},
+      es:{term:"Comparación social", def:"Las personas juzgan sus propias circunstancias en parte comparándose con quienes las rodean, una razón por la que el ingreso relativo puede importar tanto como el ingreso absoluto."},
+      pt:{term:"Comparação social", def:"As pessoas julgam suas próprias circunstâncias em parte se comparando com quem está por perto, uma razão pela qual a renda relativa pode importar tanto quanto a renda absoluta."}},
+    {id:"ratio", en:{term:"Positivity ratio", def:"A popularized 3-to-1 ratio of positive to negative emotions, drawn from broaden-and-build research. The specific number was later contested — treat it as an illustration, not a precise target."},
+      es:{term:"Proporción de positividad", def:"Una popular proporción de 3 a 1 entre emociones positivas y negativas, derivada de la investigación de ampliar y construir. La cifra específica fue luego cuestionada: trátala como una ilustración, no un objetivo preciso."},
+      pt:{term:"Proporção de positividade", def:"Uma popular proporção de 3 para 1 entre emoções positivas e negativas, derivada da pesquisa de ampliar-e-construir. O número específico foi depois contestado — trate-o como uma ilustração, não uma meta precisa."}},
+    {id:"weird", en:{term:"WEIRD samples", def:"Shorthand for “Western, Educated, Industrialized, Rich, Democratic” — a reminder that much well-being research draws on a narrow slice of humanity, and findings don't always generalize across cultures."},
+      es:{term:"Muestras WEIRD", def:"Sigla en inglés de “occidental, educada, industrializada, rica y democrática”: un recordatorio de que gran parte de la investigación sobre el bienestar se basa en una porción estrecha de la humanidad, y los hallazgos no siempre se generalizan."},
+      pt:{term:"Amostras WEIRD", def:"Sigla em inglês para “ocidental, educada, industrializada, rica e democrática” — um lembrete de que grande parte da pesquisa sobre bem-estar se baseia em uma fatia estreita da humanidade, e as descobertas nem sempre se generalizam."}}
+  ];
+
+var STUDIES = [
+    {key:"WAL", cite:"Waldinger, R. & Schulz, M. Harvard Study of Adult Development (ongoing since 1938)."},
+    {key:"BRI71", cite:"Brickman, P. & Campbell, D. (1971). Hedonic relativism and planning the good society."},
+    {key:"BCJ78", cite:"Brickman, P., Coates, D. & Janoff-Bulman, R. (1978). Lottery winners and accident victims: Is happiness relative? Journal of Personality and Social Psychology, 36(8)."},
+    {key:"LYK96", cite:"Lykken, D. & Tellegen, A. (1996). Happiness is a stochastic phenomenon. Psychological Science, 7(3)."},
+    {key:"DIE06", cite:"Diener, E., Lucas, R. & Scollon, C. N. (2006). Beyond the hedonic treadmill. American Psychologist, 61(4)."},
+    {key:"EAS74", cite:"Easterlin, R. (1974). Does economic growth improve the human lot? In David & Reder (Eds.), Nations and Households in Economic Growth."},
+    {key:"DEC85", cite:"Deci, E. & Ryan, R. (1985). Intrinsic Motivation and Self-Determination in Human Behavior. Plenum."},
+    {key:"DEC00", cite:"Deci, E. & Ryan, R. (2000). The “what” and “why” of goal pursuits. Psychological Inquiry, 11(4)."},
+    {key:"KFS93", cite:"Kahneman, D., Fredrickson, B., Schreiber, C. & Redelmeier, D. (1993). When more pain is preferred to less. Psychological Science, 4(6)."},
+    {key:"KAH05", cite:"Kahneman, D. & Riis, J. (2005). Living, and thinking about it: Two perspectives on life. In Huppert, Baylis & Keverne (Eds.), The Science of Well-Being."},
+    {key:"FRE01", cite:"Fredrickson, B. (2001). The role of positive emotions in positive psychology. American Psychologist, 56(3)."},
+    {key:"BRO13", cite:"Brown, N., Sokal, A. & Friedman, H. (2013). The complex dynamics of wishful thinking. American Psychologist, 68(9)."},
+    {key:"BAU01", cite:"Baumeister, R., Bratslavsky, E., Finkenauer, C. & Vohs, K. (2001). Bad is stronger than good. Review of General Psychology, 5(4)."},
+    {key:"LSS05", cite:"Lyubomirsky, S., Sheldon, K. & Schkade, D. (2005). Pursuing happiness: The architecture of sustainable change. Review of General Psychology, 9(2)."},
+    {key:"KAH10", cite:"Kahneman, D. & Deaton, A. (2010). High income improves evaluation of life but not emotional well-being. PNAS, 107(38)."},
+    {key:"SEL11", cite:"Seligman, M. (2011). Flourish. Free Press."},
+    {key:"KIL21", cite:"Killingsworth, M. (2021). Experienced well-being rises with income, even above $75,000 per year. PNAS, 118(4)."},
+    {key:"KIL23", cite:"Killingsworth, M., Kahneman, D. & Mellers, B. (2023). Income and emotional well-being: A conflict resolved. PNAS, 120(10)."},
+    {key:"EMM03", cite:"Emmons, R. & McCullough, M. (2003). Counting blessings versus burdens. Journal of Personality and Social Psychology, 84(2)."},
+    {key:"BRY07", cite:"Bryant, F. & Veroff, J. (2007). Savoring: A New Model of Positive Experience. Erlbaum."},
+    {key:"CSI90", cite:"Csikszentmihalyi, M. (1990). Flow: The Psychology of Optimal Experience. Harper & Row."},
+    {key:"KHO13", cite:"Khoury, B. et al. (2013). Mindfulness-based therapy: A comprehensive meta-analysis. Clinical Psychology Review, 33(6)."},
+    {key:"SCH16", cite:"Schuch, F. et al. (2016). Exercise as a treatment for depression: A meta-analysis. Journal of Psychiatric Research, 77."},
+    {key:"DIE85", cite:"Diener, E., Emmons, R., Larsen, R. J. & Griffin, S. (1985). The Satisfaction With Life Scale. Journal of Personality Assessment, 49(1)."},
+    {key:"DUN11", cite:"Dunn, E., Gilbert, D. & Wilson, T. (2011). If money doesn't make you happy, then you probably aren't spending it right. Journal of Consumer Psychology, 21(2)."},
+    {key:"MAU11", cite:"Mauss, I. et al. (2011). Can seeking happiness make people unhappy? Emotion, 11(4)."},
+    {key:"DEN98", cite:"DeNeve, K. & Cooper, H. (1998). The happy personality: A meta-analysis. Psychological Bulletin, 124(2)."},
+    {key:"BLA08", cite:"Blanchflower, D. & Oswald, A. (2008). Is well-being U-shaped over the life cycle? Social Science & Medicine, 66(8)."},
+    {key:"WHR26", cite:"World Happiness Report 2026. Gallup, Oxford Wellbeing Research Centre & UN Sustainable Development Solutions Network."}
+  ];
+
+var RESEARCHERS = [
+    {key:"seligman", name:"Martin Seligman"},
+    {key:"diener", name:"Ed Diener"},
+    {key:"lyubomirsky", name:"Sonja Lyubomirsky"},
+    {key:"fredrickson", name:"Barbara Fredrickson"},
+    {key:"csikszentmihalyi", name:"Mihaly Csikszentmihalyi"},
+    {key:"kahneman", name:"Daniel Kahneman"},
+    {key:"waldinger", name:"Robert Waldinger"},
+    {key:"deci_ryan", name:"Edward Deci & Richard Ryan"},
+    {key:"killingsworth", name:"Matthew Killingsworth"}
+  ];
+
+var BOOKS = [
+    {title:"Flourish", author:"Martin Seligman", year:"2011"},
+    {title:"The How of Happiness", author:"Sonja Lyubomirsky", year:"2007"},
+    {title:"Flow: The Psychology of Optimal Experience", author:"Mihaly Csikszentmihalyi", year:"1990"},
+    {title:"Thinking, Fast and Slow", author:"Daniel Kahneman", year:"2011"},
+    {title:"Authentic Happiness", author:"Martin Seligman", year:"2002"}
+  ];
+
+var JOURNALS = [
+    {key:"jhs", name:"Journal of Happiness Studies"},
+    {key:"jpp", name:"Journal of Positive Psychology"},
+    {key:"whr", name:"World Happiness Report"},
+    {key:"ggsc", name:"Greater Good Science Center, UC Berkeley"}
+  ];
+
+var WHR = [
+    {rank:1, score:"7.764", en:"Finland", es:"Finlandia", pt:"Finlândia"},
+    {rank:2, score:"7.540", en:"Iceland", es:"Islandia", pt:"Islândia"},
+    {rank:3, score:"7.539", en:"Denmark", es:"Dinamarca", pt:"Dinamarca"},
+    {rank:4, score:"7.439", en:"Costa Rica", es:"Costa Rica", pt:"Costa Rica"},
+    {rank:5, score:"7.255", en:"Sweden", es:"Suecia", pt:"Suécia"},
+    {rank:6, score:"7.242", en:"Norway", es:"Noruega", pt:"Noruega"},
+    {rank:7, score:"7.223", en:"Netherlands", es:"Países Bajos", pt:"Países Baixos"},
+    {rank:8, score:"7.187", en:"Israel", es:"Israel", pt:"Israel"},
+    {rank:9, score:"7.063", en:"Luxembourg", es:"Luxemburgo", pt:"Luxemburgo"},
+    {rank:10, score:"7.018", en:"Switzerland", es:"Suiza", pt:"Suíça"}
+  ];
+
+
+  var lang = "en";
+  try{ var saved = localStorage.getItem("happiness_lang"); if(saved && STR[saved]) lang = saved; }catch(e){}
+
+  function getPath(obj, path){
+    return path.split(".").reduce(function(acc,k){ return (acc && acc[k]!==undefined) ? acc[k] : null; }, obj);
+  }
+  function t(path){
+    var v = getPath(STR[lang], path);
+    if(v===null) v = getPath(STR.en, path);
+    return v===null ? "" : v;
+  }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs){
+    var el = document.createElementNS(SVGNS, tag);
+    for(var k in attrs){ el.setAttribute(k, attrs[k]); }
+    return el;
+  }
+
+  // ---- dynamic state (re-translated on language switch) ----
+  var savoringActive = false, savoringIndex = 0;
+  var kindnessActive = false, kindnessIndex = 0;
+  var relActive = false, relIndex = 0;
+  var breathPhaseKey = null;
+  var quizResultState = null;
+  var gratitudeMsgIndex = null;
+  var flowActiveKey = null;
+  var incomeModel = "2010";
+  var permaValues = {P:5,E:5,R:5,M:5,A:5};
+
+  function applyStatic(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var val = t(el.getAttribute("data-i18n"));
+      if(val) el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      var val = t(el.getAttribute("data-i18n-ph"));
+      if(val) el.placeholder = val;
+    });
+    document.querySelectorAll(".lang-toggle button").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang")===lang ? "true":"false");
+    });
+  }
+
+  function scrollToCitation(key){
+    var target = document.getElementById("cite-"+key);
+    if(!target) return;
+    target.scrollIntoView({behavior:"smooth", block:"center"});
+    target.classList.add("flash");
+    setTimeout(function(){ target.classList.remove("flash"); }, 1600);
+  }
+
+  // ---------- Timeline ----------
+  function buildTimeline(){
+    var box = document.getElementById("timelineList");
+    box.innerHTML = "";
+    TIMELINE.forEach(function(item){
+      var row = document.createElement("div"); row.className = "t-item";
+      var yr = document.createElement("div"); yr.className = "t-year"; yr.textContent = item.year;
+      var body = document.createElement("div"); body.className = "t-body";
+      var h3 = document.createElement("h3"); h3.textContent = t("theories."+item.key+".title");
+      var p = document.createElement("p"); p.textContent = t("theories."+item.key+".body");
+      var citeRow = document.createElement("div"); citeRow.className = "cite-row";
+      item.cites.forEach(function(k){
+        var chip = document.createElement("span"); chip.className = "cite-chip";
+        chip.textContent = "["+k+"]";
+        chip.addEventListener("click", function(){ scrollToCitation(k); });
+        citeRow.appendChild(chip);
+      });
+      body.appendChild(h3); body.appendChild(p); body.appendChild(citeRow);
+      row.appendChild(yr); row.appendChild(body);
+      box.appendChild(row);
+    });
+  }
+
+  // ---------- Resources ----------
+  function buildResourceLists(){
+    var rl = document.getElementById("researchersList"); rl.innerHTML = "";
+    RESEARCHERS.forEach(function(r){
+      var li = document.createElement("li"); li.className = "researcher-row";
+      var nm = document.createElement("div"); nm.className="name"; nm.textContent = r.name;
+      var ds = document.createElement("div"); ds.className="desc"; ds.textContent = t("researchers."+r.key+".desc");
+      li.appendChild(nm); li.appendChild(ds); rl.appendChild(li);
+    });
+    var bl = document.getElementById("booksList"); bl.innerHTML = "";
+    BOOKS.forEach(function(b){
+      var li = document.createElement("li"); li.className = "book-row";
+      var tt = document.createElement("div"); tt.className="title"; tt.textContent = b.title;
+      var mt = document.createElement("div"); mt.className="meta"; mt.textContent = b.author + " · " + b.year;
+      li.appendChild(tt); li.appendChild(mt); bl.appendChild(li);
+    });
+    var sl = document.getElementById("studiesList"); sl.innerHTML = "";
+    STUDIES.forEach(function(s){
+      var li = document.createElement("li"); li.className = "study-row"; li.id = "cite-" + s.key;
+      var k = document.createElement("span"); k.className="key"; k.textContent = "["+s.key+"]";
+      li.appendChild(k); li.appendChild(document.createTextNode(s.cite));
+      sl.appendChild(li);
+    });
+    var jl = document.getElementById("journalsList"); jl.innerHTML = "";
+    JOURNALS.forEach(function(j){
+      var li = document.createElement("li"); li.className = "journal-row";
+      var nm = document.createElement("div"); nm.className="name"; nm.textContent = j.name;
+      var ds = document.createElement("div"); ds.className="desc"; ds.textContent = t("journals."+j.key+".desc");
+      li.appendChild(nm); li.appendChild(ds); jl.appendChild(li);
+    });
+  }
+
+  function buildWhrChart(){
+    var box = document.getElementById("whrChart"); box.innerHTML = "";
+    var max = 8;
+    WHR.forEach(function(c){
+      var row = document.createElement("div"); row.className = "whr-row";
+      var rk = document.createElement("div"); rk.className="rk"; rk.textContent = "#"+c.rank;
+      var cn = document.createElement("div"); cn.className="cn"; cn.textContent = c[lang] || c.en;
+      var track = document.createElement("div"); track.className="whr-bar-track";
+      var fill = document.createElement("div"); fill.className="whr-bar-fill";
+      track.appendChild(fill);
+      var sc = document.createElement("div"); sc.className="sc"; sc.textContent = c.score;
+      row.appendChild(rk); row.appendChild(cn); row.appendChild(track); row.appendChild(sc);
+      box.appendChild(row);
+      var pct = (parseFloat(c.score)/max*100).toFixed(1);
+      setTimeout(function(){ fill.style.width = pct+"%"; }, 60);
+    });
+  }
+
+  // ---------- Myths ----------
+  function buildMyths(){
+    var grid = document.getElementById("mythsGrid");
+    grid.innerHTML = "";
+    var opened = 0;
+    MYTHS.forEach(function(m){
+      var card = document.createElement("div"); card.className = "myth-card";
+      var stmt = document.createElement("div"); stmt.className = "m-statement";
+      stmt.textContent = m[lang].statement;
+      var choices = document.createElement("div"); choices.className = "myth-choices";
+      var trueBtn = document.createElement("button"); trueBtn.type="button"; trueBtn.textContent = t("myths.trueBtn");
+      var falseBtn = document.createElement("button"); falseBtn.type="button"; falseBtn.textContent = t("myths.falseBtn");
+      var reveal = document.createElement("div"); reveal.className = "myth-reveal";
+      var verdictEl = document.createElement("span"); verdictEl.className = "myth-verdict";
+      var explainEl = document.createElement("p"); explainEl.className = "myth-explain";
+      function reveaIt(){
+        if(reveal.classList.contains("show")) return;
+        reveal.classList.add("show");
+        opened++;
+        updateMythsScore(opened);
+      }
+      trueBtn.addEventListener("click", function(e){ e.stopPropagation(); reveaIt(); });
+      falseBtn.addEventListener("click", function(e){ e.stopPropagation(); reveaIt(); });
+      card.addEventListener("click", reveaIt);
+      var vClass = m.verdict === "myth" ? "myth" : (m.verdict === "fact" ? "fact" : "complicated");
+      var vLabel = m.verdict === "myth" ? t("myths.verdictMyth") : (m.verdict === "fact" ? t("myths.verdictFact") : t("myths.verdictComplicated"));
+      verdictEl.className = "myth-verdict " + vClass;
+      verdictEl.textContent = vLabel;
+      explainEl.textContent = m[lang].explain;
+      reveal.appendChild(verdictEl); reveal.appendChild(explainEl);
+      choices.appendChild(trueBtn); choices.appendChild(falseBtn);
+      card.appendChild(stmt); card.appendChild(choices); card.appendChild(reveal);
+      grid.appendChild(card);
+    });
+    updateMythsScore(0);
+  }
+  function updateMythsScore(n){
+    var el = document.getElementById("mythsScore");
+    el.textContent = t("myths.scorePrefix") + " " + n + " " + t("myths.scoreSuffix");
+  }
+
+  // ---------- Glossary ----------
+  function buildGlossary(){
+    var grid = document.getElementById("glossaryGrid");
+    grid.innerHTML = "";
+    GLOSSARY.forEach(function(g){
+      var card = document.createElement("div"); card.className = "g-card";
+      var inner = document.createElement("div"); inner.className = "g-card-inner";
+      var front = document.createElement("div"); front.className = "g-face g-front";
+      var term = document.createElement("div"); term.className = "term"; term.textContent = g[lang].term;
+      front.appendChild(term);
+      var back = document.createElement("div"); back.className = "g-face g-back";
+      var def = document.createElement("div"); def.className = "def"; def.textContent = g[lang].def;
+      back.appendChild(def);
+      inner.appendChild(front); inner.appendChild(back);
+      card.appendChild(inner);
+      card.addEventListener("click", function(){ card.classList.toggle("flipped"); });
+      grid.appendChild(card);
+    });
+  }
+
+  // ---------- Quiz ----------
+  function buildQuizPills(){
+    document.querySelectorAll(".q-pills").forEach(function(container){
+      var qid = container.getAttribute("data-q");
+      container.innerHTML = "";
+      for(var i=1;i<=7;i++){
+        var wrap = document.createElement("span"); wrap.style.position = "relative";
+        var input = document.createElement("input");
+        input.type = "radio"; input.name = qid; input.value = i; input.id = qid+"-"+i;
+        var label = document.createElement("label");
+        label.setAttribute("for", qid+"-"+i); label.textContent = i;
+        wrap.appendChild(input); wrap.appendChild(label);
+        container.appendChild(wrap);
+      }
+    });
+  }
+
+  function refreshDynamicWidgets(){
+    if(savoringActive){
+      document.getElementById("savoringPrompt").textContent = t("savoringWidget.prompts")[savoringIndex];
+    }
+    if(kindnessActive){
+      document.getElementById("kindnessIdea").textContent = t("kindnessWidget.ideas")[kindnessIndex];
+    }
+    if(relActive){
+      document.getElementById("relationshipsPrompt").textContent = t("relationshipsWidget.prompts")[relIndex];
+    }
+    if(breathPhaseKey){
+      document.getElementById("breathePhase").textContent = t("breathingWidget."+breathPhaseKey);
+    }
+    if(quizResultState){
+      renderQuizResult(quizResultState.score, quizResultState.bandKey);
+    }
+    if(gratitudeMsgIndex !== null){
+      var gr = document.getElementById("gratitudeResponse");
+      if(gr) gr.textContent = t("gratitudeWidget.responses")[gratitudeMsgIndex];
+    }
+    if(flowActiveKey){
+      showFlowZone(flowActiveKey);
+    }
+    drawIncomeChart();
+    drawPermaRadar();
+  }
+
+  function setLang(l){
+    if(!STR[l]) return;
+    lang = l;
+    try{ localStorage.setItem("happiness_lang", l); }catch(e){}
+    applyStatic();
+    buildTimeline();
+    buildResourceLists();
+    buildWhrChart();
+    buildMyths();
+    buildGlossary();
+    refreshDynamicWidgets();
+  }
+
+  document.querySelectorAll(".lang-toggle button").forEach(function(btn){
+    btn.addEventListener("click", function(){ setLang(btn.getAttribute("data-lang")); });
+  });
+
+  // ---- widget open/close ----
+  document.querySelectorAll("[data-toggle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-toggle");
+      document.getElementById(id).classList.toggle("open");
+    });
+  });
+
+  // ---- gratitude widget ----
+  document.getElementById("gratitudeBtn").addEventListener("click", function(){
+    var v1=document.getElementById("g1").value.trim();
+    var v2=document.getElementById("g2").value.trim();
+    var v3=document.getElementById("g3").value.trim();
+    var el = document.getElementById("gratitudeResponse");
+    if(!v1 && !v2 && !v3){
+      el.textContent = t("gratitudeWidget.emptyWarning");
+      gratitudeMsgIndex = null;
+      return;
+    }
+    var msgs = t("gratitudeWidget.responses");
+    var idx = Math.floor(Math.random()*msgs.length);
+    gratitudeMsgIndex = idx;
+    el.textContent = msgs[idx];
+  });
+
+  // ---- kindness widget ----
+  document.getElementById("kindnessBtn").addEventListener("click", function(){
+    var ideas = t("kindnessWidget.ideas");
+    kindnessIndex = Math.floor(Math.random()*ideas.length);
+    kindnessActive = true;
+    document.getElementById("kindnessIdea").textContent = ideas[kindnessIndex];
+  });
+
+  // ---- savoring widget ----
+  document.getElementById("savoringBtn").addEventListener("click", function(){
+    var prompts = t("savoringWidget.prompts");
+    savoringIndex = Math.floor(Math.random()*prompts.length);
+    savoringActive = true;
+    document.getElementById("savoringPrompt").textContent = prompts[savoringIndex];
+  });
+
+  // ---- relationships widget ----
+  document.getElementById("relationshipsBtn").addEventListener("click", function(){
+    var prompts = t("relationshipsWidget.prompts");
+    relIndex = Math.floor(Math.random()*prompts.length);
+    relActive = true;
+    document.getElementById("relationshipsPrompt").textContent = prompts[relIndex];
+  });
+
+  // ---- breathing widget ----
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var breathing = false, breatheTimer = null;
+  var circle = document.getElementById("breatheCircle");
+  var phaseEl = document.getElementById("breathePhase");
+  var breatheBtn = document.getElementById("breatheBtn");
+  var phases = [
+    {key:"phaseInhale", scale:1, dur:4000},
+    {key:"phaseHold", scale:1, dur:4000},
+    {key:"phaseExhale", scale:0.7, dur:4000},
+    {key:"phaseHold", scale:0.7, dur:4000}
+  ];
+  var phaseIdx = 0;
+  function runPhase(){
+    if(!breathing) return;
+    var p = phases[phaseIdx % phases.length];
+    breathPhaseKey = p.key;
+    phaseEl.textContent = t("breathingWidget."+p.key);
+    if(!reduceMotion){ circle.style.transform = "scale(" + p.scale + ")"; }
+    breatheTimer = setTimeout(function(){ phaseIdx++; runPhase(); }, p.dur);
+  }
+  breatheBtn.addEventListener("click", function(){
+    breathing = !breathing;
+    if(breathing){
+      breatheBtn.textContent = t("breathingWidget.stop");
+      phaseIdx = 0;
+      runPhase();
+    } else {
+      breatheBtn.textContent = t("breathingWidget.start");
+      clearTimeout(breatheTimer);
+      breathPhaseKey = null;
+      phaseEl.textContent = "—";
+      circle.style.transform = "scale(0.7)";
+    }
+  });
+
+  // ---- exercise timer widget ----
+  var exerciseTotal = 120, exerciseLeft = 120, exerciseRunning = false, exerciseTimer = null;
+  var exerciseNumEl = document.getElementById("exerciseTimer");
+  var exerciseBtn = document.getElementById("exerciseBtn");
+  function fmtTime(s){
+    var m = Math.floor(s/60), sec = s%60;
+    return (m<10?"0":"")+m+":"+(sec<10?"0":"")+sec;
+  }
+  function exerciseTick(){
+    exerciseLeft--;
+    exerciseNumEl.textContent = fmtTime(Math.max(0,exerciseLeft));
+    if(exerciseLeft<=0){
+      clearInterval(exerciseTimer);
+      exerciseRunning = false;
+      exerciseBtn.textContent = t("exerciseWidget.start");
+      exerciseNumEl.textContent = t("exerciseWidget.done");
+    }
+  }
+  exerciseBtn.addEventListener("click", function(){
+    exerciseRunning = !exerciseRunning;
+    if(exerciseRunning){
+      if(exerciseLeft<=0) exerciseLeft = exerciseTotal;
+      exerciseBtn.textContent = t("exerciseWidget.pause");
+      exerciseTimer = setInterval(exerciseTick, 1000);
+    } else {
+      clearInterval(exerciseTimer);
+      exerciseBtn.textContent = t("exerciseWidget.start");
+    }
+  });
+  document.getElementById("exerciseResetBtn").addEventListener("click", function(){
+    clearInterval(exerciseTimer);
+    exerciseRunning = false;
+    exerciseLeft = exerciseTotal;
+    exerciseNumEl.textContent = fmtTime(exerciseTotal);
+    exerciseBtn.textContent = t("exerciseWidget.start");
+  });
+
+  // ---- quiz ----
+  var quizForm = document.getElementById("quizForm");
+  var quizResultBox = document.getElementById("quizResult");
+  var quizIncomplete = document.getElementById("quizIncomplete");
+  function bandKeyForScore(score){
+    if(score>=31) return "b1";
+    if(score>=26) return "b2";
+    if(score>=21) return "b3";
+    if(score===20) return "b4";
+    if(score>=15) return "b5";
+    if(score>=10) return "b6";
+    return "b7";
+  }
+  function renderQuizResult(score, bandKey){
+    document.getElementById("quizScoreNum").textContent = t("quiz.resultPrefix") + " " + score + " / 35";
+    document.getElementById("quizBandLabel").textContent = t("quiz.bands."+bandKey);
+    quizResultBox.classList.add("show");
+  }
+  quizForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ids = ["q1","q2","q3","q4","q5"];
+    var sum = 0, complete = true;
+    ids.forEach(function(id){
+      var checked = quizForm.querySelector('input[name="'+id+'"]:checked');
+      if(!checked){ complete = false; return; }
+      sum += parseInt(checked.value, 10);
+    });
+    if(!complete){
+      quizIncomplete.style.display = "block";
+      quizResultBox.classList.remove("show");
+      quizResultState = null;
+      return;
+    }
+    quizIncomplete.style.display = "none";
+    var bandKey = bandKeyForScore(sum);
+    quizResultState = {score:sum, bandKey:bandKey};
+    renderQuizResult(sum, bandKey);
+  });
+  document.getElementById("quizRetake").addEventListener("click", function(){
+    quizForm.reset();
+    quizResultBox.classList.remove("show");
+    quizResultState = null;
+    quizIncomplete.style.display = "none";
+    window.scrollTo({top: quizForm.getBoundingClientRect().top + window.scrollY - 90, behavior:"smooth"});
+  });
+
+  // ---------- PERMA profiler ----------
+  var PERMA_ORDER = ["P","E","R","M","A"];
+  function buildPermaSliders(){
+    var box = document.getElementById("permaSliders");
+    box.innerHTML = "";
+    PERMA_ORDER.forEach(function(k){
+      var wrap = document.createElement("div"); wrap.className = "perma-slider";
+      var head = document.createElement("div"); head.className = "ps-head";
+      var b = document.createElement("b"); b.textContent = t("permaWidget.pillars."+k);
+      var span = document.createElement("span"); span.id = "perma-val-"+k; span.textContent = permaValues[k];
+      head.appendChild(b); head.appendChild(span);
+      var input = document.createElement("input");
+      input.type = "range"; input.min = 0; input.max = 10; input.value = permaValues[k];
+      input.addEventListener("input", function(){
+        permaValues[k] = parseInt(input.value,10);
+        span.textContent = permaValues[k];
+        drawPermaRadar();
+      });
+      wrap.appendChild(head); wrap.appendChild(input);
+      box.appendChild(wrap);
+    });
+  }
+  function drawPermaRadar(){
+    var svg = document.getElementById("permaRadar");
+    if(!svg) return;
+    svg.innerHTML = "";
+    var cx=130, cy=130, maxR=95;
+    var n = PERMA_ORDER.length;
+    function pointFor(i, r){
+      var angle = -Math.PI/2 + i*(2*Math.PI/n);
+      return [cx + r*Math.cos(angle), cy + r*Math.sin(angle)];
+    }
+    // grid rings
+    [0.2,0.4,0.6,0.8,1.0].forEach(function(frac){
+      var pts = [];
+      for(var i=0;i<n;i++){ pts.push(pointFor(i, maxR*frac).join(",")); }
+      svg.appendChild(svgEl("polygon", {points:pts.join(" "), fill:"none", stroke:"#252D40", "stroke-width":"1"}));
+    });
+    // axes + labels
+    for(var i=0;i<n;i++){
+      var p = pointFor(i, maxR);
+      svg.appendChild(svgEl("line", {x1:cx, y1:cy, x2:p[0], y2:p[1], stroke:"#252D40", "stroke-width":"1"}));
+      var lp = pointFor(i, maxR+16);
+      var label = svgEl("text", {x:lp[0], y:lp[1], "text-anchor":"middle", "dominant-baseline":"middle",
+        "font-family":"IBM Plex Mono, monospace", "font-size":"11", fill:"#98A2B8"});
+      label.textContent = PERMA_ORDER[i];
+      svg.appendChild(label);
+    }
+    // data polygon
+    var dataPts = [];
+    for(var i=0;i<n;i++){
+      var val = permaValues[PERMA_ORDER[i]] / 10;
+      dataPts.push(pointFor(i, maxR*val));
+    }
+    svg.appendChild(svgEl("polygon", {points:dataPts.map(function(p){return p.join(",");}).join(" "),
+      fill:"rgba(240,182,92,0.28)", stroke:"#F0B65C", "stroke-width":"2", "stroke-linejoin":"round"}));
+    dataPts.forEach(function(p){
+      svg.appendChild(svgEl("circle", {cx:p[0], cy:p[1], r:3.5, fill:"#F0B65C"}));
+    });
+    // score
+    var avg = PERMA_ORDER.reduce(function(s,k){ return s+permaValues[k]; },0) / n;
+    document.getElementById("permaScoreNum").textContent = avg.toFixed(1);
+    var bandKey = avg < 4 ? "bandLow" : (avg <= 7 ? "bandMid" : "bandHigh");
+    document.getElementById("permaScoreLabel").textContent = t("permaWidget.scoreLabel") + " · " + t("permaWidget."+bandKey);
+  }
+
+  // ---------- Income chart ----------
+  function incomeCurve(model, part, x){
+    // x in [0,200] (thousands). returns y in [0,10] illustrative scale.
+    if(model==="2010"){
+      var cap = 75;
+      var xx = Math.min(x, cap);
+      return 2 + 6*Math.pow(xx/cap, 0.6);
+    }
+    if(model==="2021"){
+      return 2 + 6*Math.pow(x/200, 0.55);
+    }
+    if(model==="2023"){
+      if(part==="majority"){ return 2 + 6.5*Math.pow(x/200, 0.5); }
+      var cap2 = 100;
+      var xx2 = Math.min(x, cap2);
+      return 2 + 5*Math.pow(xx2/cap2, 0.6);
+    }
+    return 5;
+  }
+  function pathFor(model, part){
+    var W=600,H=300, ml=46, mr=16, mt=16, mb=40;
+    var pw = W-ml-mr, ph = H-mt-mb;
+    var pts = [];
+    for(var i=0;i<=40;i++){
+      var x = i/40*200;
+      var y = incomeCurve(model, part, x);
+      var px = ml + (x/200)*pw;
+      var py = mt + ph - (y/10)*ph;
+      pts.push(px.toFixed(1)+","+py.toFixed(1));
+    }
+    return "M"+pts.join(" L");
+  }
+  function drawIncomeChart(){
+    var svg = document.getElementById("incomeChartSvg");
+    if(!svg) return;
+    svg.innerHTML = "";
+    var W=600,H=300, ml=46, mr=16, mt=16, mb=40;
+    var pw = W-ml-mr, ph = H-mt-mb;
+    // axes
+    svg.appendChild(svgEl("line", {x1:ml, y1:mt, x2:ml, y2:mt+ph, stroke:"#252D40"}));
+    svg.appendChild(svgEl("line", {x1:ml, y1:mt+ph, x2:ml+pw, y2:mt+ph, stroke:"#252D40"}));
+    [0,50,75,100,150,200].forEach(function(v){
+      var px = ml + (v/200)*pw;
+      svg.appendChild(svgEl("line", {x1:px, y1:mt+ph, x2:px, y2:mt+ph+5, stroke:"#5B6479"}));
+      var lbl = svgEl("text", {x:px, y:mt+ph+18, "text-anchor":"middle", "font-family":"IBM Plex Mono, monospace", "font-size":"10", fill:"#5B6479"});
+      lbl.textContent = "$"+v+"k";
+      svg.appendChild(lbl);
+    });
+    var yLow = svgEl("text", {x:ml-8, y:mt+ph, "text-anchor":"end", "font-family":"IBM Plex Mono, monospace", "font-size":"10", fill:"#5B6479"});
+    yLow.textContent = t("incomeChart.yLow");
+    var yHigh = svgEl("text", {x:ml-8, y:mt+10, "text-anchor":"end", "font-family":"IBM Plex Mono, monospace", "font-size":"10", fill:"#5B6479"});
+    yHigh.textContent = t("incomeChart.yHigh");
+    svg.appendChild(yLow); svg.appendChild(yHigh);
+
+    var legend = document.getElementById("incomeLegend");
+    legend.innerHTML = "";
+    function addLegend(color, label){
+      var span = document.createElement("span");
+      var i = document.createElement("i"); i.style.background = color;
+      span.appendChild(i); span.appendChild(document.createTextNode(label));
+      legend.appendChild(span);
+    }
+
+    if(incomeModel === "2010"){
+      var refX = ml + (75/200)*pw;
+      svg.appendChild(svgEl("line", {x1:refX, y1:mt, x2:refX, y2:mt+ph, stroke:"#F0B65C", "stroke-dasharray":"4,4", "stroke-width":"1"}));
+      svg.appendChild(svgEl("path", {d:pathFor("2010"), fill:"none", stroke:"#6FE0D2", "stroke-width":"3", "stroke-linecap":"round"}));
+      addLegend("#6FE0D2", t("incomeChart.legendSingle"));
+    } else if(incomeModel === "2021"){
+      svg.appendChild(svgEl("path", {d:pathFor("2021"), fill:"none", stroke:"#F0B65C", "stroke-width":"3", "stroke-linecap":"round"}));
+      addLegend("#F0B65C", t("incomeChart.legendSingle"));
+    } else {
+      var refX2 = ml + (100/200)*pw;
+      svg.appendChild(svgEl("line", {x1:refX2, y1:mt, x2:refX2, y2:mt+ph, stroke:"#E68C8C", "stroke-dasharray":"4,4", "stroke-width":"1"}));
+      svg.appendChild(svgEl("path", {d:pathFor("2023","majority"), fill:"none", stroke:"#6FE0D2", "stroke-width":"3", "stroke-linecap":"round"}));
+      svg.appendChild(svgEl("path", {d:pathFor("2023","minority"), fill:"none", stroke:"#E68C8C", "stroke-width":"3", "stroke-linecap":"round", "stroke-dasharray":"7,5"}));
+      addLegend("#6FE0D2", t("incomeChart.legendMajority"));
+      addLegend("#E68C8C", t("incomeChart.legendMinority"));
+    }
+    document.getElementById("incomeCaption").textContent = t("incomeChart.caption"+incomeModel);
+  }
+  document.getElementById("incomeToggle").querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      incomeModel = btn.getAttribute("data-model");
+      document.getElementById("incomeToggle").querySelectorAll("button").forEach(function(b){
+        b.setAttribute("aria-pressed", b===btn ? "true":"false");
+      });
+      drawIncomeChart();
+    });
+  });
+
+  // ---------- Flow zone ----------
+  var FLOW_ZONES = [
+    {key:"arousal", angle:0},
+    {key:"flow", angle:45},
+    {key:"control", angle:90},
+    {key:"relaxation", angle:135},
+    {key:"boredom", angle:180},
+    {key:"apathy", angle:225},
+    {key:"worry", angle:270},
+    {key:"anxiety", angle:315}
+  ];
+  function buildFlowSvg(){
+    var svg = document.getElementById("flowSvg");
+    svg.innerHTML = "";
+    var cx=120, cy=120, R=104;
+    FLOW_ZONES.forEach(function(z){
+      var a0 = (z.angle-22.5) * Math.PI/180;
+      var a1 = (z.angle+22.5) * Math.PI/180;
+      var x0 = cx + R*Math.cos(a0), y0 = cy - R*Math.sin(a0);
+      var x1 = cx + R*Math.cos(a1), y1 = cy - R*Math.sin(a1);
+      var path = "M"+cx+","+cy+" L"+x0.toFixed(1)+","+y0.toFixed(1)+" A"+R+","+R+" 0 0 0 "+x1.toFixed(1)+","+y1.toFixed(1)+" Z";
+      var wedge = svgEl("path", {d:path, fill: z.key==="flow" ? "rgba(240,182,92,0.22)":"rgba(255,255,255,0.03)",
+        stroke:"#252D40", "stroke-width":"1", "data-zone":z.key, style:"cursor:pointer;"});
+      svg.appendChild(wedge);
+      var midA = z.angle * Math.PI/180;
+      var lx = cx + (R*0.62)*Math.cos(midA), ly = cy - (R*0.62)*Math.sin(midA);
+      var lbl = svgEl("text", {x:lx, y:ly, "text-anchor":"middle", "dominant-baseline":"middle",
+        "font-family":"IBM Plex Mono, monospace", "font-size":"9.5", fill:"#98A2B8", style:"pointer-events:none;"});
+      lbl.textContent = t("flowZone.zones."+z.key+".label");
+      svg.appendChild(lbl);
+    });
+    // axis labels
+    var xa = svgEl("text", {x:cx+R+6, y:cy+4, "font-family":"IBM Plex Mono, monospace","font-size":"9",fill:"#5B6479"});
+    xa.textContent = ""; svg.appendChild(xa);
+    svg.appendChild(svgEl("circle", {cx:cx, cy:cy, r:2, fill:"#5B6479"}));
+    // marker (hidden until click)
+    var marker = svgEl("circle", {id:"flowMarker", cx:cx, cy:cy, r:6, fill:"#F0B65C", stroke:"#0A0D13", "stroke-width":"2", style:"display:none;"});
+    svg.appendChild(marker);
+    svg.addEventListener("click", function(evt){
+      var rect = svg.getBoundingClientRect();
+      var scaleX = 240/rect.width, scaleY = 240/rect.height;
+      var px = (evt.clientX-rect.left)*scaleX, py = (evt.clientY-rect.top)*scaleY;
+      var dx = px-cx, dy = cy-py;
+      var ang = Math.atan2(dy,dx)*180/Math.PI;
+      ang = ((ang%360)+360)%360;
+      var idx = Math.round(ang/45)%8;
+      var key = FLOW_ZONES[idx].key;
+      flowActiveKey = key;
+      var dist = Math.min(R, Math.sqrt(dx*dx+dy*dy));
+      var mAngle = ang*Math.PI/180;
+      marker.setAttribute("cx", cx+dist*Math.cos(mAngle));
+      marker.setAttribute("cy", cy-dist*Math.sin(mAngle));
+      marker.style.display = "block";
+      showFlowZone(key);
+    });
+  }
+  function showFlowZone(key){
+    document.getElementById("flowZoneName").textContent = t("flowZone.zones."+key+".label");
+    document.getElementById("flowZoneDesc").textContent = t("flowZone.zones."+key+".desc");
+  }
+
+  // ---- citation chip -> scroll (practice cards use inline chips already handled at build) ----
+  document.querySelectorAll(".p-card .cite-chip").forEach(function(chip){
+    chip.addEventListener("click", function(){ scrollToCitation(chip.getAttribute("data-cite")); });
+  });
+
+  // ---- hero ambient canvas ----
+  (function(){
+    var canvas = document.getElementById("heroCanvas");
+    var ctx = canvas.getContext("2d");
+    var hero = canvas.parentElement;
+    var particles = [];
+    var W, H;
+    function resize(){
+      W = hero.offsetWidth; H = hero.offsetHeight;
+      canvas.width = W * devicePixelRatio; canvas.height = H * devicePixelRatio;
+      canvas.style.width = W+"px"; canvas.style.height = H+"px";
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    function initParticles(){
+      particles = [];
+      var count = Math.max(18, Math.floor(W/60));
+      for(var i=0;i<count;i++){
+        particles.push({ x: Math.random()*W, y: Math.random()*H, r: 1 + Math.random()*1.8,
+          vx: (Math.random()-0.5)*0.15, vy: (Math.random()-0.5)*0.15, a: 0.15 + Math.random()*0.35 });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<particles.length;i++){
+        var p = particles[i];
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = "rgba(240,182,92,"+p.a+")"; ctx.fill();
+      }
+      for(var i=0;i<particles.length;i++){
+        for(var j=i+1;j<particles.length;j++){
+          var a=particles[i], b=particles[j];
+          var dx=a.x-b.x, dy=a.y-b.y, d=Math.sqrt(dx*dx+dy*dy);
+          if(d<140){
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+            ctx.strokeStyle = "rgba(111,224,210,"+(0.10*(1-d/140))+")"; ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      }
+    }
+    function step(){
+      for(var i=0;i<particles.length;i++){
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0||p.x>W) p.vx*=-1;
+        if(p.y<0||p.y>H) p.vy*=-1;
+      }
+      draw();
+      if(!reduceMotion) requestAnimationFrame(step);
+    }
+    resize(); initParticles(); draw();
+    if(!reduceMotion){ requestAnimationFrame(step); }
+    window.addEventListener("resize", function(){ resize(); initParticles(); draw(); });
+  })();
+
+  // ---- init ----
+  buildQuizPills();
+  buildTimeline();
+  buildResourceLists();
+  buildWhrChart();
+  buildMyths();
+  buildGlossary();
+  buildPermaSliders();
+  drawPermaRadar();
+  buildFlowSvg();
+  drawIncomeChart();
+  applyStatic();
+
+})();
+</script>
